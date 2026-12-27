@@ -1,0 +1,57 @@
+name: Build debug APK
+
+on:
+  push:
+    branches:
+      - arena/9cdc2ef7-scientific-calculator
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android 34 SDK
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Install web dependencies
+        run: npm ci
+
+      - name: Sync Capacitor Android project
+        run: npm run cap:sync
+
+      - name: Build debug APK
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: calc-pro-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Publish APK release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p dist
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist/Calc-Pro-debug.apk
+          gh release create "calc-pro-debug-${GITHUB_RUN_NUMBER}" dist/Calc-Pro-debug.apk \
+            --repo "${GITHUB_REPOSITORY}" \
+            --target "${GITHUB_SHA}" \
+            --title "Calc Pro Debug APK #${GITHUB_RUN_NUMBER}" \
+            --notes "Debug APK built from commit ${GITHUB_SHA}."
