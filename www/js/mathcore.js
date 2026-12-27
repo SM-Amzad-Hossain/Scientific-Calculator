@@ -15,6 +15,7 @@
     percentof: "percentOf", simpleinterest: "simpleInterest", compoundinterest: "compoundInterest",
     compoundamount: "compoundAmount", futurevalue: "futureValue", presentvalue: "presentValue",
     annuitypayment: "annuityPayment", bondprice: "bondPrice",
+    ran: "rand", rnd: "round", pol: "pol", rec: "rec",
   };
 
   function tokenize(input) {
@@ -273,10 +274,12 @@
         }
         const arities = {
           sin: 1, cos: 1, tan: 1, asin: 1, acos: 1, atan: 1,
-          sinh: 1, cosh: 1, tanh: 1, log: 1, ln: 1, sqrt: 1,
-          cbrt: 1, exp: 1, abs: 1, floor: 1, ceil: 1, round: 1,
+          sinh: 1, cosh: 1, tanh: 1, asinh: 1, acosh: 1, atanh: 1,
+          log: 1, ln: 1, sqrt: 1, cbrt: 1, exp: 1, abs: 1,
+          floor: 1, ceil: 1, round: 1, rnd: 1,
           reciprocal: 1, percent: 1, fact: 1, rand: 0,
           pow: 2, atan2: 2, mod: 2, logn: 2, root: 2,
+          pol: 2, rec: 2,
           ncr: 2, npr: 2, gcd: 2, lcm: 2, randint: 2, percentOf: 2,
           simpleInterest: 3, compoundInterest: 3, compoundAmount: 3,
           futureValue: 3, presentValue: 3, annuityPayment: 3,
@@ -300,6 +303,9 @@
           case "sinh": return Math.sinh(a[0]);
           case "cosh": return Math.cosh(a[0]);
           case "tanh": return Math.tanh(a[0]);
+          case "asinh": return Math.asinh(a[0]);
+          case "acosh": return Math.acosh(a[0]);
+          case "atanh": return Math.atanh(a[0]);
           case "log": return Math.log10(a[0]);
           case "ln": return Math.log(a[0]);
           case "sqrt": return Math.sqrt(a[0]);
@@ -309,6 +315,7 @@
           case "floor": return Math.floor(a[0]);
           case "ceil": return Math.ceil(a[0]);
           case "round": return Math.round(a[0]);
+          case "rnd": return Math.round(a[0]);
           case "reciprocal": if (a[0] === 0) throw new Error("Cannot divide by zero"); return 1 / a[0];
           case "percent": return a[0] / 100;
           case "fact": return fact(a[0]);
@@ -316,6 +323,8 @@
           case "pow": return Math.pow(a[0], a[1]);
           case "atan2": return toAngle(Math.atan2(a[0], a[1]), angle);
           case "mod": if (a[1] === 0) throw new Error("Modulo by zero"); return a[0] % a[1];
+          case "pol": return Math.hypot(a[0], a[1]);
+          case "rec": return a[0] * Math.cos(toRad(a[1], angle));
           case "logn":
             if (a[0] <= 0 || a[1] <= 0 || a[1] === 1) throw new Error("Invalid logarithm base");
             return Math.log(a[0]) / Math.log(a[1]);
