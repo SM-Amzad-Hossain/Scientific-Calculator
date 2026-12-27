@@ -60,6 +60,16 @@ check("cos(60)", "cos(60)", 0.5, "deg");
 check("tan(45)", "tan(45)", 1, "deg");
 check("asin(1)", "asin(1)", 90, "deg");
 
+console.log("Gradians & FX-82MS-2-PK functions");
+check("sin(100) grad", "sin(100)", 1, "grad");
+check("asin(1) grad", "asin(1)", 100, "grad");
+check("asinh(0)", "asinh(0)", 0);
+check("acosh(1)", "acosh(1)", 0);
+check("atanh(0)", "atanh(0)", 0);
+check("pol(3, 4)", "pol(3, 4)", 5);
+check("rec(10, 60) deg", "rec(10, 60)", 5, "deg");
+check("rnd(3.7)", "rnd(3.7)", 4);
+
 console.log("Nested / complex");
 check("sqrt((3+1)^2)", "sqrt((3+1)^2)", 4);
 check("2*(3+4)-5", "2*(3+4)-5", 9);

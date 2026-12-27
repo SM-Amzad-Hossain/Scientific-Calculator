@@ -50,8 +50,8 @@
               <span id="indRcl" class="ind ind-rcl">RCL</span>
             </div>
             <div class="ind-right">
-              <button id="angleToggle" class="ind ind-angle active" type="button" title="Toggle DEG / RAD">D</button>
-              <span id="indMath" class="ind active">SVPAM</span>
+              <button id="angleToggle" class="ind ind-angle active" type="button" title="Cycle DEG / RAD / GRAD">D</button>
+              <button id="indMath" class="ind ind-menu active" type="button" title="Open Display Settings &amp; STAT">SVPAM</button>
             </div>
           </div>
           <div class="lcd-expr-wrap">
@@ -109,12 +109,108 @@
     <div class="series-sheet" role="dialog" aria-modal="true" aria-labelledby="seriesTitle">
       <div class="series-sheet-header">
         <div>
-          <h2 id="seriesTitle" class="series-title">CASIO Series</h2>
-          <p class="series-subtitle">Select a series &amp; model to apply its design</p>
+          <h2 id="seriesTitle" class="series-title">CASIO Models (<span id="modelCount">52</span>)</h2>
+          <p class="series-subtitle">Tap any model to apply its design</p>
         </div>
         <button id="seriesCloseBtn" class="series-close" type="button" aria-label="Close model picker">✕</button>
       </div>
+      <div class="series-tools">
+        <div class="filter-bar">
+          <input id="seriesSearch" class="series-search" type="search" placeholder="Search model (e.g. 991, CW, 100MS)..." autocomplete="off" />
+          <button id="filterToggleBtn" class="filter-toggle-btn" type="button" aria-expanded="false" aria-controls="productFilterPanel">
+            <span class="filter-icon" aria-hidden="true">☰</span>
+            <span>Filter</span>
+            <span id="filterBadge" class="filter-badge" hidden>0</span>
+          </button>
+        </div>
+        <div id="seriesChips" class="series-chips" role="tablist" aria-label="Filter by category"></div>
+        <div id="productFilterPanel" class="product-panel-list-filter" hidden>
+          <div class="filter-group">
+            <div class="filter-group-title">Series</div>
+            <div id="filterSeriesGroup" class="filter-options"></div>
+          </div>
+          <div class="filter-group">
+            <div class="filter-group-title">Display Type</div>
+            <div id="filterDisplayGroup" class="filter-options"></div>
+          </div>
+          <div class="filter-group">
+            <div class="filter-group-title">Power Source</div>
+            <div id="filterPowerGroup" class="filter-options"></div>
+          </div>
+          <div class="filter-footer">
+            <span id="filterCountText" class="filter-count-text">Showing 52 of 52 models</span>
+            <button id="filterClearBtn" class="filter-clear-btn" type="button">Clear all</button>
+          </div>
+        </div>
+      </div>
       <div id="seriesList" class="series-list"></div>
+    </div>
+  </div>
+
+  <!-- Display Settings & STAT Drawer (FX-82MS-2-PK) -->
+  <div id="toolsOverlay" class="series-overlay" hidden>
+    <div class="series-sheet" role="dialog" aria-modal="true" aria-labelledby="toolsTitle">
+      <div class="series-sheet-header">
+        <div>
+          <h2 id="toolsTitle" class="series-title">Display Settings &amp; STAT</h2>
+          <p class="series-subtitle">Angle unit · Fix / Sci / Norm / ENG · DMS · Pol/Rec · SD</p>
+        </div>
+        <button id="toolsCloseBtn" class="series-close" type="button" aria-label="Close settings">✕</button>
+      </div>
+      <div class="tools-body">
+        <div class="tool-section">
+          <div id="modeSectionLabel" class="tool-label">Series Modes</div>
+          <div id="seriesModesRow" class="tool-btn-row"></div>
+        </div>
+        <div class="tool-section">
+          <div class="tool-label">Angle Unit</div>
+          <div class="tool-btn-row">
+            <button type="button" class="tool-chip" data-set-angle="deg">DEG (D)</button>
+            <button type="button" class="tool-chip" data-set-angle="rad">RAD (R)</button>
+            <button type="button" class="tool-chip" data-set-angle="grad">GRAD (G)</button>
+          </div>
+        </div>
+        <div class="tool-section">
+          <div class="tool-label">Number Format &amp; Engineering</div>
+          <div class="tool-btn-row">
+            <button type="button" class="tool-chip" data-set-fmt="norm">Norm</button>
+            <button type="button" class="tool-chip" data-set-fmt="fix">Fix</button>
+            <button type="button" class="tool-chip" data-set-fmt="sci">Sci</button>
+            <button type="button" class="tool-chip" data-set-fmt="eng">ENG</button>
+            <select id="fmtDigits" class="tool-select" aria-label="Format digits">
+              <option value="0">0</option><option value="1">1</option><option value="2" selected>2</option>
+              <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+              <option value="6">6</option><option value="7">7</option><option value="8">8</option>
+              <option value="9">9</option>
+            </select>
+          </div>
+        </div>
+        <div class="tool-section">
+          <div class="tool-label">FX-82MS Quick Functions</div>
+          <div class="tool-btn-row">
+            <button type="button" class="tool-chip" id="btnDms">° ' " (DMS)</button>
+            <button type="button" class="tool-chip" data-ins-fn="ran()">Ran#</button>
+            <button type="button" class="tool-chip" data-ins-fn="pol(">Pol(</button>
+            <button type="button" class="tool-chip" data-ins-fn="rec(">Rec(</button>
+            <button type="button" class="tool-chip" data-ins-fn="rnd(">Rnd(</button>
+            <button type="button" class="tool-chip" data-ins-fn="asinh(">sinh⁻¹</button>
+            <button type="button" class="tool-chip" data-ins-fn="acosh(">cosh⁻¹</button>
+            <button type="button" class="tool-chip" data-ins-fn="atanh(">tanh⁻¹</button>
+          </div>
+        </div>
+        <div class="tool-section">
+          <div class="tool-label">STAT Data Editor (SD Mode)</div>
+          <input id="statInput" class="series-search" type="text" placeholder="Enter data: e.g. 10, 20, 30, 40" />
+          <div id="statResults" class="stat-grid"></div>
+        </div>
+        <div class="tool-section">
+          <div class="tool-label">Reset / Clear (CLR)</div>
+          <div class="tool-btn-row">
+            <button type="button" class="tool-chip" id="btnClrMem">Clear Memory (M)</button>
+            <button type="button" class="tool-chip" id="btnClrAll">Reset All (CLR)</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
