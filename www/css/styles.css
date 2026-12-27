@@ -1,17 +1,22 @@
 /* ============================================================
-   CASIO fx-100MS — Authentic 2nd edition hardware styling
-   Dark charcoal (default) / Silver edition (data-theme="light")
+   CASIO Scientific Calculators — Multi-Series Hardware Themes
+   Series: ms | es | ex | cw | prog | solar
+   Alternate finish toggle: data-theme="dark" / "light"
    ============================================================ */
 
 :root {
+  /* Default: MS Series (Dark Charcoal 2nd edition) */
   --page-bg: #101317;
   --body-top: #2f353d;
   --body-mid: #23282f;
   --body-bot: #1a1e23;
+  --body-pattern: none;
   --body-border: #3f4752;
   --body-shadow: 0 22px 46px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   --brand-color: #f0f2f5;
   --model-color: #d6dce3;
+  --model-pill-bg: rgba(255, 255, 255, 0.08);
+  --model-pill-border: rgba(255, 255, 255, 0.18);
   --svpam-color: #d9b65c;
   --label-shift: #e6ba4c;
   --label-alpha: #e06b9b;
@@ -20,6 +25,7 @@
   /* LCD */
   --bezel-bg: #14171b;
   --bezel-border: #384049;
+  --bezel-radius: 10px;
   --lcd-bg: #b9c5a4;
   --lcd-bg-2: #adb997;
   --lcd-ink: #1a2417;
@@ -30,14 +36,20 @@
   --ctrl-border: #1e2228;
   --replay-bg: linear-gradient(145deg, #68727f 0%, #3d444d 55%, #2f353c 100%);
   --replay-border: #20252b;
+  --replay-radius: 50%;
+  --replay-ink: #e6ebf0;
 
   --sci-bg: linear-gradient(180deg, #3c434c 0%, #2a2f36 100%);
   --sci-text: #f3f5f8;
   --sci-border: #15181c;
+  --sci-radius: 6px;
+  --sci-shadow: #101317;
 
   --num-bg: linear-gradient(180deg, #cfd4da 0%, #aeb5be 100%);
   --num-text: #161a1f;
   --num-border: #242930;
+  --num-radius: 7px;
+  --num-shadow: #161a1f;
 
   --op-bg: linear-gradient(180deg, #b8c0c9 0%, #98a1ac 100%);
   --op-text: #14181d;
@@ -45,6 +57,7 @@
   --ac-bg: linear-gradient(180deg, #e07a47 0%, #bf5527 100%);
   --ac-text: #ffffff;
   --ac-border: #5c240d;
+  --ac-shadow: #3f1809;
 
   --eq-bg: linear-gradient(180deg, #d7dce2 0%, #b1b8c2 100%);
   --eq-text: #101418;
@@ -53,8 +66,8 @@
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Silver edition faceplate variant */
-[data-theme="light"] {
+/* ---------- 1. MS Series (Silver 2nd edition alternate) ---------- */
+[data-series="ms"][data-theme="light"] {
   --page-bg: #cfd5dc;
   --body-top: #cfd4d9;
   --body-mid: #b6bcc3;
@@ -63,12 +76,360 @@
   --body-shadow: 0 22px 46px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.65);
   --brand-color: #161a1f;
   --model-color: #20262e;
+  --model-pill-bg: rgba(0, 0, 0, 0.06);
+  --model-pill-border: rgba(0, 0, 0, 0.16);
   --svpam-color: #7c5b10;
   --label-shift: #9c6a00;
   --label-alpha: #b0225e;
   --label-main: #222830;
   --bezel-bg: #262c33;
   --bezel-border: #4e5660;
+}
+
+/* ---------- 2. ES PLUS Series (Natural-V.P.A.M. Brushed Silver) ---------- */
+[data-series="es"] {
+  --page-bg: #c6cdd6;
+  --body-top: #e3e7ec;
+  --body-mid: #ced5dd;
+  --body-bot: #b7c0ca;
+  --body-border: #f4f6f8;
+  --body-shadow: 0 22px 46px rgba(24, 34, 48, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --brand-color: #17202b;
+  --model-color: #223042;
+  --model-pill-bg: rgba(23, 32, 43, 0.08);
+  --model-pill-border: rgba(23, 32, 43, 0.2);
+  --svpam-color: #1f5c8a;
+  --label-shift: #9b6d00;
+  --label-alpha: #b52a5c;
+  --label-main: #1e2833;
+
+  --bezel-bg: #2a313a;
+  --bezel-border: #5a6573;
+  --lcd-bg: #c9d5c5;
+  --lcd-bg-2: #bcc9b8;
+  --lcd-ink: #16201a;
+  --lcd-ghost: rgba(22, 32, 26, 0.12);
+
+  --ctrl-bg: linear-gradient(180deg, #b8c2cd 0%, #8e99a6 100%);
+  --ctrl-border: #4f5864;
+  --replay-bg: linear-gradient(145deg, #e5e9ee 0%, #b5bec8 60%, #98a2ae 100%);
+  --replay-border: #5b6572;
+  --replay-radius: 42%;
+  --replay-ink: #1d2630;
+
+  --sci-bg: linear-gradient(180deg, #3c4550 0%, #272e36 100%);
+  --sci-text: #f3f6fa;
+  --sci-border: #191d22;
+  --sci-shadow: #171c22;
+
+  --num-bg: linear-gradient(180deg, #f8fafc 0%, #dce2e8 100%);
+  --num-text: #161d24;
+  --num-border: #6b7685;
+  --num-shadow: #5b6572;
+
+  --op-bg: linear-gradient(180deg, #eef2f6 0%, #ccd4dd 100%);
+  --op-text: #15202b;
+
+  --ac-bg: linear-gradient(180deg, #4b8ec2 0%, #2d6696 100%);
+  --ac-border: #1c4161;
+  --ac-shadow: #16334c;
+
+  --eq-bg: linear-gradient(180deg, #e5eaf0 0%, #c4ced8 100%);
+  --eq-text: #131a21;
+}
+[data-series="es"][data-theme="dark"] {
+  --page-bg: #12171e;
+  --body-top: #343d48;
+  --body-mid: #272f38;
+  --body-bot: #1d232b;
+  --body-border: #4b5766;
+  --brand-color: #f0f4f8;
+  --model-color: #dce4ec;
+  --model-pill-bg: rgba(255, 255, 255, 0.1);
+  --model-pill-border: rgba(255, 255, 255, 0.2);
+  --svpam-color: #6ab0e8;
+  --label-shift: #edc354;
+  --label-alpha: #ec6fa0;
+  --label-main: #d8e0e8;
+  --replay-ink: #f0f4f8;
+  --replay-bg: linear-gradient(145deg, #647080 0%, #3d4652 60%, #2d343d 100%);
+}
+
+/* ---------- 3. ClassWiz EX Series (Matte Carbon Black) ---------- */
+[data-series="ex"] {
+  --page-bg: #0c0d10;
+  --body-top: #202328;
+  --body-mid: #16181c;
+  --body-bot: #101215;
+  --body-pattern: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.022) 0px,
+    rgba(255, 255, 255, 0.022) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+  --body-border: #3a3f47;
+  --body-shadow: 0 24px 52px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --brand-color: #ffffff;
+  --model-color: #e4e8ee;
+  --model-pill-bg: rgba(255, 255, 255, 0.08);
+  --model-pill-border: rgba(255, 255, 255, 0.22);
+  --svpam-color: #7cc0ff;
+  --label-shift: #f0c248;
+  --label-alpha: #e8618e;
+  --label-main: #dfe5ec;
+
+  --bezel-bg: #0d0e11;
+  --bezel-border: #606772;
+  --bezel-radius: 8px;
+  --lcd-bg: #dce5ea;
+  --lcd-bg-2: #ced9e0;
+  --lcd-ink: #121820;
+  --lcd-ghost: rgba(18, 24, 32, 0.1);
+
+  --ctrl-bg: linear-gradient(180deg, #4b525c 0%, #2c3138 100%);
+  --ctrl-border: #0f1114;
+  --replay-bg: linear-gradient(145deg, #d7dce2 0%, #8f97a1 55%, #5c636c 100%);
+  --replay-border: #20242a;
+  --replay-radius: 28%;
+  --replay-ink: #14181e;
+
+  --sci-bg: linear-gradient(180deg, #2d3138 0%, #1d2025 100%);
+  --sci-text: #f5f7fa;
+  --sci-border: #0e1013;
+  --sci-radius: 5px;
+  --sci-shadow: #090a0c;
+
+  --num-bg: linear-gradient(180deg, #f5f7fa 0%, #d2d7de 100%);
+  --num-text: #101318;
+  --num-border: #22262d;
+  --num-radius: 6px;
+  --num-shadow: #0f1115;
+
+  --op-bg: linear-gradient(180deg, #e5e9ee 0%, #c1c8d0 100%);
+  --op-text: #101418;
+
+  --ac-bg: linear-gradient(180deg, #2e79c7 0%, #1a4f8a 100%);
+  --ac-border: #0f2f54;
+  --ac-shadow: #0a2038;
+
+  --eq-bg: linear-gradient(180deg, #eef2f6 0%, #c6cdd6 100%);
+  --eq-text: #0f1318;
+}
+[data-series="ex"][data-theme="light"] {
+  --page-bg: #d9dde2;
+  --body-top: #f2f4f7;
+  --body-mid: #e1e5ea;
+  --body-bot: #cbd1d8;
+  --body-border: #ffffff;
+  --brand-color: #14171c;
+  --model-color: #20252c;
+  --model-pill-bg: rgba(0, 0, 0, 0.06);
+  --model-pill-border: rgba(0, 0, 0, 0.16);
+  --svpam-color: #1d5ca0;
+  --label-shift: #9c6e00;
+  --label-alpha: #b52459;
+  --label-main: #1f252c;
+}
+
+/* ---------- 4. ClassWiz CW Series (Modern Convex Circular Keys) ---------- */
+[data-series="cw"] {
+  --page-bg: #12151a;
+  --body-top: #2b3038;
+  --body-mid: #22262d;
+  --body-bot: #191c22;
+  --body-border: #434a55;
+  --body-shadow: 0 24px 50px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --brand-color: #f4f6f9;
+  --model-color: #e4e9ef;
+  --model-pill-bg: rgba(92, 184, 255, 0.12);
+  --model-pill-border: rgba(92, 184, 255, 0.35);
+  --svpam-color: #6bc4ff;
+  --label-shift: #f2c450;
+  --label-alpha: #e676a0;
+  --label-main: #dce2ea;
+
+  --bezel-bg: #13161b;
+  --bezel-border: #3b424d;
+  --bezel-radius: 14px;
+  --lcd-bg: #e3e8ec;
+  --lcd-bg-2: #d6dde3;
+  --lcd-ink: #131820;
+  --lcd-ghost: rgba(19, 24, 32, 0.09);
+
+  --ctrl-bg: linear-gradient(180deg, #525b68 0%, #363d47 100%);
+  --ctrl-border: #1d2127;
+  --replay-bg: linear-gradient(145deg, #4b8bd1 0%, #2f619c 55%, #234775 100%);
+  --replay-border: #17304f;
+  --replay-radius: 999px;
+  --replay-ink: #f4f8fc;
+
+  --sci-bg: linear-gradient(180deg, #3c434e 0%, #2b3038 100%);
+  --sci-text: #f3f6fa;
+  --sci-border: #171a20;
+  --sci-radius: 999px;
+  --sci-shadow: #12151a;
+
+  --num-bg: linear-gradient(180deg, #f2f4f7 0%, #d3d9e0 100%);
+  --num-text: #151a20;
+  --num-border: #262b33;
+  --num-radius: 999px;
+  --num-shadow: #13161b;
+
+  --op-bg: linear-gradient(180deg, #dbe2ea 0%, #bcc6d1 100%);
+  --op-text: #151b22;
+
+  --ac-bg: linear-gradient(180deg, #3f82c4 0%, #275a8f 100%);
+  --ac-border: #193b5e;
+  --ac-shadow: #112840;
+
+  --eq-bg: linear-gradient(180deg, #4c9be8 0%, #2c6db3 100%);
+  --eq-text: #ffffff;
+}
+[data-series="cw"][data-theme="light"] {
+  --page-bg: #dbe0e7;
+  --body-top: #f1f3f6;
+  --body-mid: #e1e5eb;
+  --body-bot: #cfd5dd;
+  --body-border: #ffffff;
+  --brand-color: #1a2028;
+  --model-color: #202832;
+  --model-pill-bg: rgba(44, 109, 179, 0.1);
+  --model-pill-border: rgba(44, 109, 179, 0.28);
+  --svpam-color: #1e62a6;
+  --label-shift: #9c6e00;
+  --label-alpha: #b22a5c;
+  --label-main: #232a33;
+}
+
+/* ---------- 5. Programmable Series (fx-5800P) ---------- */
+[data-series="prog"] {
+  --page-bg: #0e1215;
+  --body-top: #262c31;
+  --body-mid: #1c2024;
+  --body-bot: #14171a;
+  --body-border: #55606b;
+  --body-shadow: 0 24px 52px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --brand-color: #f0f4f7;
+  --model-color: #d6e4e0;
+  --model-pill-bg: rgba(74, 186, 138, 0.12);
+  --model-pill-border: rgba(74, 186, 138, 0.35);
+  --svpam-color: #63c79b;
+  --label-shift: #f2be42;
+  --label-alpha: #eb5e5e;
+  --label-main: #d4dde3;
+
+  --bezel-bg: #101417;
+  --bezel-border: #63707c;
+  --bezel-radius: 6px;
+  --lcd-bg: #b8ccc4;
+  --lcd-bg-2: #a9bfb6;
+  --lcd-ink: #11211b;
+  --lcd-ghost: rgba(17, 33, 27, 0.13);
+
+  --ctrl-bg: linear-gradient(180deg, #4b555f 0%, #2f363d 100%);
+  --ctrl-border: #131619;
+  --replay-bg: linear-gradient(145deg, #636f7a 0%, #3a424a 55%, #282e34 100%);
+  --replay-border: #181c20;
+  --replay-radius: 18%;
+  --replay-ink: #e8f0f2;
+
+  --sci-bg: linear-gradient(180deg, #333b42 0%, #22272c 100%);
+  --sci-text: #eef3f5;
+  --sci-border: #101315;
+  --sci-radius: 4px;
+  --sci-shadow: #0b0d0f;
+
+  --num-bg: linear-gradient(180deg, #bcc4cc 0%, #99a2ab 100%);
+  --num-text: #12161a;
+  --num-border: #1c2126;
+  --num-radius: 5px;
+  --num-shadow: #101316;
+
+  --op-bg: linear-gradient(180deg, #9faab5 0%, #7d8995 100%);
+  --op-text: #101418;
+
+  --ac-bg: linear-gradient(180deg, #cc4e44 0%, #9c332b 100%);
+  --ac-border: #521a16;
+  --ac-shadow: #38110e;
+
+  --eq-bg: linear-gradient(180deg, #4fa87e 0%, #2f7a57 100%);
+  --eq-text: #ffffff;
+}
+[data-series="prog"][data-theme="light"] {
+  --body-top: #374048;
+  --body-mid: #282f35;
+  --body-bot: #1e2328;
+}
+
+/* ---------- 6. Standard Solar Series (fx-82SOLAR II) ---------- */
+[data-series="solar"] {
+  --page-bg: #252b33;
+  --body-top: #c8cdd2;
+  --body-mid: #b2b8bf;
+  --body-bot: #9da4ac;
+  --body-border: #e4e7ea;
+  --body-shadow: 0 22px 46px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --brand-color: #163e75;
+  --model-color: #1f2a38;
+  --model-pill-bg: rgba(22, 62, 117, 0.1);
+  --model-pill-border: rgba(22, 62, 117, 0.25);
+  --svpam-color: #1d5799;
+  --label-shift: #a36a00;
+  --label-alpha: #a82257;
+  --label-main: #1f2730;
+
+  --bezel-bg: #23282e;
+  --bezel-border: #4a525c;
+  --bezel-radius: 6px;
+  --lcd-bg: #c1c79d;
+  --lcd-bg-2: #b4bb90;
+  --lcd-ink: #1e2414;
+  --lcd-ghost: rgba(30, 36, 20, 0.13);
+
+  --ctrl-bg: linear-gradient(180deg, #4f5863 0%, #343b44 100%);
+  --ctrl-border: #1e2329;
+  --replay-bg: linear-gradient(145deg, #6b7683 0%, #444c56 60%, #31373e 100%);
+  --replay-border: #1d2228;
+  --replay-radius: 34%;
+  --replay-ink: #eef2f5;
+
+  --sci-bg: linear-gradient(180deg, #414953 0%, #2f353d 100%);
+  --sci-text: #f5f7f9;
+  --sci-border: #1d2126;
+  --sci-radius: 4px;
+  --sci-shadow: #171a1f;
+
+  --num-bg: linear-gradient(180deg, #3a424c 0%, #262b33 100%);
+  --num-text: #f4f6f8;
+  --num-border: #161a1f;
+  --num-radius: 4px;
+  --num-shadow: #111418;
+
+  --op-bg: linear-gradient(180deg, #525d6b 0%, #3b444f 100%);
+  --op-text: #f4f6f8;
+
+  --ac-bg: linear-gradient(180deg, #e07634 0%, #ba5417 100%);
+  --ac-border: #5c2708;
+  --ac-shadow: #421c06;
+
+  --eq-bg: linear-gradient(180deg, #3c70a8 0%, #254d78 100%);
+  --eq-text: #ffffff;
+}
+[data-series="solar"][data-theme="dark"] {
+  --page-bg: #12161b;
+  --body-top: #37404a;
+  --body-mid: #282f37;
+  --body-bot: #1f242b;
+  --body-border: #4e5966;
+  --brand-color: #6ab0ff;
+  --model-color: #e4eaf0;
+  --model-pill-bg: rgba(106, 176, 255, 0.14);
+  --model-pill-border: rgba(106, 176, 255, 0.35);
+  --svpam-color: #7cc0ff;
+  --label-shift: #edc24f;
+  --label-alpha: #ec6fa0;
+  --label-main: #dbe2ea;
 }
 
 * {
@@ -84,6 +445,7 @@ html, body {
   font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
   overscroll-behavior: none;
   user-select: none;
+  transition: background 0.25s ease;
 }
 
 .calc-shell {
@@ -104,9 +466,10 @@ html, body {
   justify-content: space-between;
   gap: 8px;
   padding: 12px 12px 14px;
-  background: linear-gradient(175deg, var(--body-top) 0%, var(--body-mid) 45%, var(--body-bot) 100%);
+  background-image: var(--body-pattern), linear-gradient(175deg, var(--body-top) 0%, var(--body-mid) 45%, var(--body-bot) 100%);
   border: 1px solid var(--body-border);
   box-shadow: var(--body-shadow);
+  transition: background 0.25s ease, border-color 0.25s ease;
 }
 
 /* ---------- Faceplate Header ---------- */
@@ -121,29 +484,53 @@ html, body {
 .brand-col {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 2px;
+  min-width: 0;
 }
 
 .brand-row {
   display: flex;
-  align-items: baseline;
-  gap: 10px;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
 }
 
 .casio-logo {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 900;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.13em;
   color: var(--brand-color);
   font-family: "Arial Black", "Segoe UI", sans-serif;
 }
 
+.model-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--model-pill-bg);
+  border: 1px solid var(--model-pill-border);
+  border-radius: 6px;
+  padding: 2px 7px;
+  cursor: pointer;
+  color: var(--model-color);
+  transition: transform 0.08s, filter 0.15s;
+}
+
+.model-btn:active {
+  transform: scale(0.95);
+}
+
 .model-name {
-  font-size: 0.96rem;
+  font-size: 0.86rem;
   font-weight: 700;
   font-style: italic;
-  letter-spacing: 0.03em;
-  color: var(--model-color);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.model-caret {
+  font-size: 0.72rem;
+  opacity: 0.85;
 }
 
 .svpam-row {
@@ -153,19 +540,19 @@ html, body {
 }
 
 .svpam-label {
-  font-size: 0.65rem;
+  font-size: 0.64rem;
   font-weight: 800;
   font-style: italic;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.09em;
   color: var(--svpam-color);
 }
 
 .edition-label {
   font-size: 0.56rem;
   font-weight: 600;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   color: var(--label-main);
-  opacity: 0.75;
+  opacity: 0.78;
 }
 
 /* Mini solar panel */
@@ -178,11 +565,12 @@ html, body {
   flex-direction: column;
   align-items: flex-end;
   gap: 2px;
+  flex-shrink: 0;
 }
 
 .solar-cells {
   display: grid;
-  grid-template-columns: repeat(4, 18px);
+  grid-template-columns: repeat(4, 17px);
   height: 22px;
   background: #2b1d1b;
   border: 2px solid #16181c;
@@ -201,20 +589,20 @@ html, body {
 }
 
 .solar-text {
-  font-size: 0.48rem;
+  font-size: 0.46rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   color: var(--label-main);
-  opacity: 0.7;
+  opacity: 0.72;
 }
 
 /* ---------- LCD Screen ---------- */
 .lcd-bezel {
   background: var(--bezel-bg);
   border: 2px solid var(--bezel-border);
-  border-radius: 10px;
+  border-radius: var(--bezel-radius);
   padding: 8px;
-  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .lcd-screen {
@@ -227,8 +615,9 @@ html, body {
   flex-direction: column;
   justify-content: space-between;
   color: var(--lcd-ink);
-  box-shadow: inset 0 2px 7px rgba(20, 30, 15, 0.32);
+  box-shadow: inset 0 2px 7px rgba(20, 30, 15, 0.28);
   font-family: "Courier New", "Liberation Mono", ui-monospace, monospace;
+  transition: background 0.25s ease, color 0.25s ease;
 }
 
 .lcd-indicators {
@@ -407,7 +796,7 @@ html, body {
   background: linear-gradient(180deg, #b84b7a 0%, #863056 100%);
 }
 
-/* Circular REPLAY D-Pad */
+/* Circular / Series-shaped REPLAY D-Pad */
 .replay-wrap {
   display: flex;
   justify-content: center;
@@ -417,20 +806,21 @@ html, body {
   position: relative;
   width: 96px;
   height: 66px;
-  border-radius: 50%;
+  border-radius: var(--replay-radius);
   background: var(--replay-bg);
   border: 2px solid var(--replay-border);
   box-shadow: 0 4px 0 #14181d, inset 0 2px 2px rgba(255, 255, 255, 0.22);
   display: grid;
   place-items: center;
+  transition: border-radius 0.25s ease, background 0.25s ease;
 }
 
 .replay-label {
   font-size: 0.46rem;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: #e6ebf0;
-  opacity: 0.85;
+  color: var(--replay-ink);
+  opacity: 0.88;
   pointer-events: none;
 }
 
@@ -438,7 +828,7 @@ html, body {
   position: absolute;
   border: none;
   background: transparent;
-  color: #e6ebf0;
+  color: var(--replay-ink);
   font-size: 0.65rem;
   padding: 4px;
   cursor: pointer;
@@ -448,7 +838,6 @@ html, body {
 
 .replay-dir:active {
   color: var(--label-shift);
-  transform: scale(0.88);
 }
 
 .replay-up    { top: 2px; left: 50%; transform: translateX(-50%); }
@@ -489,23 +878,16 @@ html, body {
   white-space: nowrap;
 }
 
-.leg-s {
-  color: var(--label-shift);
-}
-
-.leg-a {
-  color: var(--label-alpha);
-  margin-left: auto;
-}
+.leg-s { color: var(--label-shift); }
+.leg-a { color: var(--label-alpha); margin-left: auto; }
 
 .key-btn {
   width: 100%;
-  border-radius: 6px;
   cursor: pointer;
   display: grid;
   place-items: center;
   font-family: inherit;
-  transition: transform 0.05s, box-shadow 0.05s;
+  transition: transform 0.05s, box-shadow 0.05s, border-radius 0.25s ease, background 0.25s ease;
 }
 
 .key-sci {
@@ -513,7 +895,8 @@ html, body {
   background: var(--sci-bg);
   color: var(--sci-text);
   border: 1px solid var(--sci-border);
-  box-shadow: 0 3px 0 #101317, inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  border-radius: var(--sci-radius);
+  box-shadow: 0 3px 0 var(--sci-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -521,7 +904,7 @@ html, body {
 
 .key-sci:active {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 #101317, inset 0 1px 2px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 1px 0 var(--sci-shadow), inset 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 
 /* ---------- Main Numeric Keypad (5 columns) ---------- */
@@ -540,15 +923,15 @@ html, body {
   background: var(--num-bg);
   color: var(--num-text);
   border: 1px solid var(--num-border);
-  border-radius: 7px;
-  box-shadow: 0 4px 0 #161a1f, inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  border-radius: var(--num-radius);
+  box-shadow: 0 4px 0 var(--num-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.5);
   font-size: 1.2rem;
   font-weight: 800;
 }
 
 .key-main:active {
   transform: translateY(3px);
-  box-shadow: 0 1px 0 #161a1f, inset 0 1px 2px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 1px 0 var(--num-shadow), inset 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 .key-main.is-op {
@@ -561,23 +944,182 @@ html, body {
   background: var(--ac-bg);
   color: var(--ac-text);
   border-color: var(--ac-border);
-  box-shadow: 0 4px 0 #3f1809, inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 0 var(--ac-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
   font-size: 0.94rem;
   letter-spacing: 0.03em;
 }
 
 .key-main.is-ac:active {
-  box-shadow: 0 1px 0 #3f1809;
+  box-shadow: 0 1px 0 var(--ac-shadow);
 }
 
 .key-main.is-eq {
   background: var(--eq-bg);
   color: var(--eq-text);
-  font-size: 1.4rem;
+  font-size: 1.25rem;
 }
 
 .key-main.is-text {
   font-size: 0.92rem;
+}
+
+/* ---------- Casio Series Picker Drawer ---------- */
+.series-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 10, 14, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 100;
+}
+
+.series-overlay[hidden] {
+  display: none;
+}
+
+.series-sheet {
+  width: 100%;
+  max-width: 440px;
+  max-height: 82vh;
+  background: #1a1e24;
+  color: #f2f5f8;
+  border-top: 1px solid #3c444f;
+  border-radius: 18px 18px 0 0;
+  padding: 14px 14px calc(16px + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.55);
+}
+
+.series-sheet-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.series-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.series-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.74rem;
+  color: #a6b0bd;
+}
+
+.series-close {
+  border: 1px solid #3d4550;
+  background: #272d35;
+  color: #f2f5f8;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 0.9rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.series-list {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-right: 2px;
+}
+
+.series-group-title {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7cc0ff;
+  margin: 0 0 6px;
+}
+
+.series-group-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.model-card {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid #343c47;
+  background: #232830;
+  color: #eef2f6;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.08s;
+}
+
+.model-card:active {
+  transform: scale(0.97);
+}
+
+.model-card.active {
+  border-color: #5caeff;
+  background: #253447;
+}
+
+.model-swatch {
+  width: 28px;
+  height: 38px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.model-swatch-lcd {
+  height: 11px;
+  border-radius: 2px;
+}
+
+.model-swatch-keys {
+  display: flex;
+  gap: 2px;
+  justify-content: flex-end;
+}
+
+.model-swatch-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+}
+
+.model-card-info {
+  min-width: 0;
+}
+
+.model-card-name {
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.model-card-tag {
+  font-size: 0.62rem;
+  color: #a9b3bf;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Desktop preview frame */
@@ -590,6 +1132,13 @@ html, body {
     min-height: auto;
     border-radius: 22px;
     padding: 16px 16px 20px;
+  }
+  .series-overlay {
+    align-items: center;
+  }
+  .series-sheet {
+    border-radius: 18px;
+    max-height: 78vh;
   }
 }
 

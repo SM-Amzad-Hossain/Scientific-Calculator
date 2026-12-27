@@ -4,33 +4,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#1e2228" />
-  <meta name="description" content="Casio fx-100MS style Scientific Calculator — works on web and as an Android APK." />
-  <title>CASIO fx-100MS</title>
+  <meta name="description" content="Casio Scientific Calculators — switch between MS, ES PLUS, ClassWiz EX, ClassWiz CW, Programmable, and Solar series designs." />
+  <title>CASIO Scientific Calculator</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon-512.png" />
   <link rel="icon" type="image/png" href="icon-192.png" sizes="192x192" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body data-theme="dark" data-angle="deg">
+<body data-series="ms" data-theme="dark" data-angle="deg">
   <div class="calc-shell">
-    <main class="calc-body" aria-label="Casio fx-100MS Scientific Calculator">
+    <main class="calc-body" aria-label="Casio Scientific Calculator">
       <!-- Faceplate Header -->
       <header class="faceplate-header">
         <div class="brand-col">
           <div class="brand-row">
             <span class="casio-logo">CASIO</span>
-            <span class="model-name">fx-100MS</span>
+            <button id="modelPickerBtn" class="model-btn" type="button" aria-haspopup="dialog" aria-expanded="false" title="Switch Casio series / model">
+              <span id="modelName" class="model-name">fx-100MS</span>
+              <span class="model-caret" aria-hidden="true">▾</span>
+            </button>
           </div>
           <div class="svpam-row">
-            <span class="svpam-label">S-V.P.A.M.</span>
-            <span class="edition-label">2nd edition</span>
+            <span id="seriesLabel" class="svpam-label">S-V.P.A.M.</span>
+            <span id="editionLabel" class="edition-label">2nd edition</span>
           </div>
         </div>
-        <button id="themeToggle" class="solar-panel" type="button" title="Switch classic dark / silver edition" aria-label="Switch calculator finish">
+        <button id="themeToggle" class="solar-panel" type="button" title="Toggle alternate finish" aria-label="Toggle calculator finish">
           <span class="solar-cells">
             <span></span><span></span><span></span><span></span>
           </span>
-          <span class="solar-text">TWO WAY POWER</span>
+          <span id="powerText" class="solar-text">TWO WAY POWER</span>
         </button>
       </header>
 
@@ -73,7 +76,7 @@
 
         <div class="replay-wrap" aria-label="Replay pad">
           <div class="replay-pad">
-            <span class="replay-label">REPLAY</span>
+            <span id="replayLabel" class="replay-label">REPLAY</span>
             <button id="replayUp" class="replay-dir replay-up" type="button" aria-label="Previous history">▲</button>
             <button id="replayDown" class="replay-dir replay-down" type="button" aria-label="Next history">▼</button>
             <button id="replayLeft" class="replay-dir replay-left" type="button" aria-label="Cursor left">◄</button>
@@ -83,7 +86,7 @@
 
         <div class="ctrl-pair">
           <div class="ctrl-slot">
-            <span class="lbl-white">MODE <span class="lbl-shift-inline">CLR</span></span>
+            <span id="modeLabel" class="lbl-white">MODE <span class="lbl-shift-inline">CLR</span></span>
             <button id="btnMode" class="ctrl-btn" type="button" aria-label="Mode DEG/RAD"></button>
           </div>
           <div class="ctrl-slot">
@@ -99,6 +102,20 @@
       <!-- Main Numeric & Operator Keys (5 columns) -->
       <section class="main-keypad" id="mainKeypad" aria-label="Numeric keypad"></section>
     </main>
+  </div>
+
+  <!-- Casio Series & Model Picker Drawer -->
+  <div id="seriesOverlay" class="series-overlay" hidden>
+    <div class="series-sheet" role="dialog" aria-modal="true" aria-labelledby="seriesTitle">
+      <div class="series-sheet-header">
+        <div>
+          <h2 id="seriesTitle" class="series-title">CASIO Series</h2>
+          <p class="series-subtitle">Select a series &amp; model to apply its design</p>
+        </div>
+        <button id="seriesCloseBtn" class="series-close" type="button" aria-label="Close model picker">✕</button>
+      </div>
+      <div id="seriesList" class="series-list"></div>
+    </div>
   </div>
 
   <script src="js/mathcore.js"></script>

@@ -1,13 +1,207 @@
 /* ============================================================
-   CASIO fx-100MS — UI / input controller
-   Supports SHIFT, ALPHA, HYP, M+/M-/STO/RCL, Ans, DEG/RAD,
-   cursor editing via REPLAY pad, and history recall.
+   CASIO Scientific Calculators — Multi-Series Controller
+   Supports official Casio series designs (MS, ES PLUS, ClassWiz EX,
+   ClassWiz CW, Programmable, Standard Solar) with instant switching.
    Uses CalcCore (mathcore.js) for all evaluation.
    ============================================================ */
 (function () {
   "use strict";
 
   const Core = window.CalcCore;
+
+  /* ============================================================
+     OFFICIAL CASIO SERIES & MODEL CATALOG
+     Source: https://www.casio.com/intl/scientific-calculators/
+     ============================================================ */
+  const CASIO_SERIES = [
+    {
+      title: "MS Series (Standard 2-Line)",
+      models: [
+        {
+          id: "fx-100ms",
+          name: "fx-100MS",
+          series: "ms",
+          defaultTheme: "dark",
+          subtitle: "S-V.P.A.M.",
+          edition: "2nd edition",
+          lcdBadge: "SVPAM",
+          power: "TWO WAY POWER",
+          replayText: "REPLAY",
+          eqText: "=",
+          themeColor: "#1e2228",
+          swatch: { body: "#252a30", lcd: "#b9c5a4", accent: "#d96a38" },
+        },
+        {
+          id: "fx-991ms-2",
+          name: "fx-991MS-2",
+          series: "ms",
+          defaultTheme: "light",
+          subtitle: "S-V.P.A.M.",
+          edition: "2nd edition",
+          lcdBadge: "SVPAM",
+          power: "TWO WAY POWER",
+          replayText: "REPLAY",
+          eqText: "=",
+          themeColor: "#aeb5bd",
+          swatch: { body: "#bcc2c9", lcd: "#b9c5a4", accent: "#d96a38" },
+        },
+        {
+          id: "fx-82ms-2",
+          name: "fx-82MS-2",
+          series: "ms",
+          defaultTheme: "dark",
+          subtitle: "S-V.P.A.M.",
+          edition: "2nd edition",
+          lcdBadge: "SVPAM",
+          power: "AAA BATTERY",
+          replayText: "REPLAY",
+          eqText: "=",
+          themeColor: "#1e2228",
+          swatch: { body: "#252a30", lcd: "#b9c5a4", accent: "#c85a2b" },
+        },
+      ],
+    },
+    {
+      title: "ES PLUS Series (Natural Textbook)",
+      models: [
+        {
+          id: "fx-991es-plus-2",
+          name: "fx-991ES PLUS",
+          series: "es",
+          defaultTheme: "light",
+          subtitle: "NATURAL-V.P.A.M.",
+          edition: "2nd edition",
+          lcdBadge: "Math",
+          power: "TWO WAY POWER",
+          replayText: "REPLAY",
+          eqText: "=",
+          themeColor: "#c8d0d9",
+          swatch: { body: "#d5dce3", lcd: "#c9d5c5", accent: "#3979ac" },
+        },
+        {
+          id: "fx-570es-plus-2",
+          name: "fx-570ES PLUS",
+          series: "es",
+          defaultTheme: "dark",
+          subtitle: "NATURAL-V.P.A.M.",
+          edition: "2nd edition",
+          lcdBadge: "Math",
+          power: "AAA BATTERY",
+          replayText: "REPLAY",
+          eqText: "=",
+          themeColor: "#262e38",
+          swatch: { body: "#2d3640", lcd: "#c9d5c5", accent: "#3979ac" },
+        },
+      ],
+    },
+    {
+      title: "ClassWiz EX Series",
+      models: [
+        {
+          id: "fx-991ex",
+          name: "fx-991EX",
+          series: "ex",
+          defaultTheme: "dark",
+          subtitle: "ClassWiz",
+          edition: "High-Res LCD",
+          lcdBadge: "Math",
+          power: "TWO WAY POWER",
+          replayText: "OK",
+          eqText: "=",
+          themeColor: "#14161a",
+          swatch: { body: "#181a1f", lcd: "#dce5ea", accent: "#2468b0" },
+        },
+        {
+          id: "fx-570ex",
+          name: "fx-570EX",
+          series: "ex",
+          defaultTheme: "dark",
+          subtitle: "ClassWiz",
+          edition: "High-Res LCD",
+          lcdBadge: "Math",
+          power: "AAA BATTERY",
+          replayText: "OK",
+          eqText: "=",
+          themeColor: "#14161a",
+          swatch: { body: "#1b1e24", lcd: "#dce5ea", accent: "#2468b0" },
+        },
+      ],
+    },
+    {
+      title: "ClassWiz CW Series (Latest)",
+      models: [
+        {
+          id: "fx-991cw",
+          name: "fx-991CW",
+          series: "cw",
+          defaultTheme: "dark",
+          subtitle: "ClassWiz",
+          edition: "4-Gradation",
+          lcdBadge: "CW",
+          power: "TWO WAY POWER",
+          replayText: "OK",
+          eqText: "EXE",
+          themeColor: "#1e2228",
+          swatch: { body: "#262b33", lcd: "#e3e8ec", accent: "#3b82d6" },
+        },
+        {
+          id: "fx-570cw",
+          name: "fx-570CW",
+          series: "cw",
+          defaultTheme: "light",
+          subtitle: "ClassWiz",
+          edition: "4-Gradation",
+          lcdBadge: "CW",
+          power: "AAA BATTERY",
+          replayText: "OK",
+          eqText: "EXE",
+          themeColor: "#dde2e8",
+          swatch: { body: "#e6eaef", lcd: "#e3e8ec", accent: "#3b82d6" },
+        },
+      ],
+    },
+    {
+      title: "Programmable Series",
+      models: [
+        {
+          id: "fx-5800p",
+          name: "fx-5800P",
+          series: "prog",
+          defaultTheme: "dark",
+          subtitle: "PROGRAMMABLE",
+          edition: "Super-FX",
+          lcdBadge: "PROG",
+          power: "AAA BATTERY",
+          replayText: "REPLAY",
+          eqText: "EXE",
+          themeColor: "#181c20",
+          swatch: { body: "#1e2328", lcd: "#b8ccc4", accent: "#3f946c" },
+        },
+      ],
+    },
+    {
+      title: "Standard Solar Series",
+      models: [
+        {
+          id: "fx-82solar-2",
+          name: "fx-82SOLAR II",
+          series: "solar",
+          defaultTheme: "light",
+          subtitle: "SOLAR POWER",
+          edition: "Standard",
+          lcdBadge: "STD",
+          power: "SOLAR ONLY",
+          replayText: "REPLAY",
+          eqText: "=",
+          themeColor: "#aeb4bc",
+          swatch: { body: "#babfc5", lcd: "#c1c79d", accent: "#d16626" },
+        },
+      ],
+    },
+  ];
+
+  const ALL_MODELS = CASIO_SERIES.flatMap((g) => g.models);
+  const DEFAULT_MODEL = ALL_MODELS[0];
 
   /* ---------- DOM ---------- */
   const body = document.body;
@@ -17,6 +211,18 @@
   const resultEl = document.getElementById("result");
   const angleToggle = document.getElementById("angleToggle");
   const themeToggle = document.getElementById("themeToggle");
+
+  const modelPickerBtn = document.getElementById("modelPickerBtn");
+  const modelNameEl = document.getElementById("modelName");
+  const seriesLabelEl = document.getElementById("seriesLabel");
+  const editionLabelEl = document.getElementById("editionLabel");
+  const powerTextEl = document.getElementById("powerText");
+  const indMathEl = document.getElementById("indMath");
+  const replayLabelEl = document.getElementById("replayLabel");
+
+  const seriesOverlay = document.getElementById("seriesOverlay");
+  const seriesCloseBtn = document.getElementById("seriesCloseBtn");
+  const seriesList = document.getElementById("seriesList");
 
   const btnShift = document.getElementById("btnShift");
   const btnAlpha = document.getElementById("btnAlpha");
@@ -36,6 +242,9 @@
   const indRcl = document.getElementById("indRcl");
 
   /* ---------- State ---------- */
+  let currentModel = DEFAULT_MODEL;
+  let eqButtonEl = null;
+
   let expr = "";
   let cursor = 0;
   let lastResult = "0.";
@@ -54,8 +263,7 @@
   let histIdx = -1;
 
   /* ============================================================
-     KEY DEFINITIONS (Authentic Casio fx-100MS layout)
-     Each key: { l, s, a, t, run(), sRun(), aRun() }
+     KEY DEFINITIONS
      ============================================================ */
   const SCI_KEYS = [
     // Row 1
@@ -109,6 +317,113 @@
   ];
 
   /* ============================================================
+     SERIES / MODEL SWITCHING
+     ============================================================ */
+  function applyModel(model, keepTheme) {
+    currentModel = model;
+    body.dataset.series = model.series;
+    if (!keepTheme) body.dataset.theme = model.defaultTheme;
+
+    modelNameEl.textContent = model.name;
+    seriesLabelEl.textContent = model.subtitle;
+    editionLabelEl.textContent = model.edition;
+    powerTextEl.textContent = model.power;
+    indMathEl.textContent = model.lcdBadge;
+    replayLabelEl.textContent = model.replayText;
+    if (eqButtonEl) eqButtonEl.textContent = model.eqText;
+
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", model.themeColor);
+
+    document.querySelectorAll(".model-card").forEach((el) => {
+      el.classList.toggle("active", el.dataset.modelId === model.id);
+    });
+    persist();
+  }
+
+  function renderSeriesList() {
+    seriesList.innerHTML = "";
+    CASIO_SERIES.forEach((group) => {
+      const wrap = document.createElement("div");
+
+      const title = document.createElement("h3");
+      title.className = "series-group-title";
+      title.textContent = group.title;
+      wrap.appendChild(title);
+
+      const grid = document.createElement("div");
+      grid.className = "series-group-grid";
+
+      group.models.forEach((m) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "model-card" + (m.id === currentModel.id ? " active" : "");
+        card.dataset.modelId = m.id;
+
+        const sw = document.createElement("span");
+        sw.className = "model-swatch";
+        sw.style.background = m.swatch.body;
+
+        const swLcd = document.createElement("span");
+        swLcd.className = "model-swatch-lcd";
+        swLcd.style.background = m.swatch.lcd;
+        sw.appendChild(swLcd);
+
+        const swKeys = document.createElement("span");
+        swKeys.className = "model-swatch-keys";
+        const dot1 = document.createElement("span");
+        dot1.className = "model-swatch-dot";
+        dot1.style.background = m.swatch.accent;
+        const dot2 = document.createElement("span");
+        dot2.className = "model-swatch-dot";
+        dot2.style.background = m.swatch.accent;
+        swKeys.appendChild(dot1);
+        swKeys.appendChild(dot2);
+        sw.appendChild(swKeys);
+
+        const info = document.createElement("span");
+        info.className = "model-card-info";
+        const nm = document.createElement("div");
+        nm.className = "model-card-name";
+        nm.textContent = m.name;
+        const tg = document.createElement("div");
+        tg.className = "model-card-tag";
+        tg.textContent = m.subtitle;
+        info.appendChild(nm);
+        info.appendChild(tg);
+
+        card.appendChild(sw);
+        card.appendChild(info);
+        card.addEventListener("click", () => {
+          applyModel(m, false);
+          closeSeriesPicker();
+        });
+        grid.appendChild(card);
+      });
+
+      wrap.appendChild(grid);
+      seriesList.appendChild(wrap);
+    });
+  }
+
+  function openSeriesPicker() {
+    renderSeriesList();
+    seriesOverlay.hidden = false;
+    modelPickerBtn.setAttribute("aria-expanded", "true");
+  }
+
+  function closeSeriesPicker() {
+    seriesOverlay.hidden = true;
+    modelPickerBtn.setAttribute("aria-expanded", "false");
+  }
+
+  modelPickerBtn.addEventListener("click", openSeriesPicker);
+  seriesCloseBtn.addEventListener("click", closeSeriesPicker);
+  seriesOverlay.addEventListener("click", (e) => {
+    if (e.target === seriesOverlay) closeSeriesPicker();
+  });
+
+  /* ============================================================
      RENDER KEYPADS
      ============================================================ */
   function buildSlot(k, container, btnClass) {
@@ -138,12 +453,14 @@
     btn.addEventListener("click", () => onKey(k));
     slot.appendChild(btn);
 
+    if (k.act === "eq") eqButtonEl = btn;
     container.appendChild(slot);
   }
 
   function renderKeypads() {
     sciKeypad.innerHTML = "";
     mainKeypad.innerHTML = "";
+    eqButtonEl = null;
     SCI_KEYS.forEach((k) => buildSlot(k, sciKeypad, "key-sci"));
     MAIN_KEYS.forEach((k) => buildSlot(k, mainKeypad, k.t));
   }
@@ -174,7 +491,6 @@
   }
 
   function renderDisplay() {
-    // Render expression with blinking cursor at `cursor`
     exprEl.innerHTML = "";
     if (!justEvaluated) {
       const before = document.createTextNode(expr.slice(0, cursor));
@@ -192,7 +508,6 @@
     resultEl.classList.toggle("is-error", isError);
     syncIndicators();
 
-    // Auto-scroll expression line to end when typing near the end
     const wrap = exprEl.parentElement;
     if (wrap && cursor >= expr.length - 1) {
       wrap.scrollLeft = wrap.scrollWidth;
@@ -220,7 +535,6 @@
       .replace(/E(?=[+-]?\d)/g, "*10^")
       .replace(/(\d|\)|π|e)([a-zA-Zπ(])/g, "$1*$2");
 
-    // Auto-close unmatched opening parentheses (just like Casio fx-100MS)
     const opens = (s.match(/\(/g) || []).length;
     const closes = (s.match(/\)/g) || []).length;
     if (opens > closes) s += ")".repeat(opens - closes);
@@ -289,7 +603,6 @@
   }
 
   function onKey(k) {
-    // Handle special actions first
     if (k.act === "ac") {
       expr = "";
       cursor = 0;
@@ -315,7 +628,6 @@
         return;
       }
       if (cursor > 0) {
-        // Delete whole token for Ans if directly before cursor
         if (expr.slice(0, cursor).endsWith("Ans")) {
           expr = expr.slice(0, cursor - 3) + expr.slice(cursor);
           cursor -= 3;
@@ -342,7 +654,6 @@
 
     if (k.act === "rcl") {
       if (shiftOn) {
-        // SHIFT + RCL = STO -> store current value into M
         stoPending = true;
         rclPending = false;
         clearModifiers();
@@ -371,7 +682,6 @@
         renderDisplay();
         return;
       }
-      // RCL -> recall M
       rclPending = false;
       stoPending = false;
       clearModifiers();
@@ -406,7 +716,6 @@
       return;
     }
 
-    // Trig functions (respect SHIFT and HYP)
     if (k.trig) {
       let fn = k.trig;
       if (hypOn) fn = fn + "h";
@@ -417,7 +726,6 @@
       return;
     }
 
-    // Normal / SHIFT / ALPHA text insertion
     if (alphaOn && k.aIns) {
       clearModifiers();
       insertText(k.aIns, false);
@@ -451,7 +759,6 @@
 
   btnMode.addEventListener("click", () => {
     if (shiftOn) {
-      // SHIFT + MODE (CLR) resets memory + state
       mem = 0;
       ans = 0;
       history = [];
@@ -476,8 +783,6 @@
 
   themeToggle.addEventListener("click", () => {
     body.dataset.theme = body.dataset.theme === "dark" ? "light" : "dark";
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", body.dataset.theme === "dark" ? "#1e2228" : "#c4cad1");
     persist();
   });
 
@@ -539,6 +844,8 @@
      ============================================================ */
   document.addEventListener("keydown", (e) => {
     const k = e.key;
+    if (k === "Escape" && !seriesOverlay.hidden) { closeSeriesPicker(); e.preventDefault(); return; }
+    if (!seriesOverlay.hidden) return;
     if ((k >= "0" && k <= "9") || k === ".") { insertText(k, false); e.preventDefault(); }
     else if (k === "+") { insertText("+", true); e.preventDefault(); }
     else if (k === "-") { insertText("−", true); e.preventDefault(); }
@@ -560,6 +867,7 @@
   function persist() {
     try {
       localStorage.setItem("calcpro_fx100", JSON.stringify({
+        modelId: currentModel.id,
         theme: body.dataset.theme,
         angle: body.dataset.angle,
         mem,
@@ -567,9 +875,18 @@
     } catch (_) {}
   }
 
+  let initialModel = DEFAULT_MODEL;
+  let initialThemeKeep = false;
   try {
     const saved = JSON.parse(localStorage.getItem("calcpro_fx100") || "{}");
-    if (saved.theme) body.dataset.theme = saved.theme;
+    if (saved.modelId) {
+      const found = ALL_MODELS.find((m) => m.id === saved.modelId);
+      if (found) initialModel = found;
+    }
+    if (saved.theme) {
+      body.dataset.theme = saved.theme;
+      initialThemeKeep = true;
+    }
     if (saved.angle) body.dataset.angle = saved.angle;
     if (typeof saved.mem === "number" && Number.isFinite(saved.mem)) mem = saved.mem;
   } catch (_) {}
@@ -578,6 +895,7 @@
      BOOT
      ============================================================ */
   renderKeypads();
+  applyModel(initialModel, initialThemeKeep);
   renderDisplay();
 
   if ("serviceWorker" in navigator) {
