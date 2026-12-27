@@ -51,6 +51,8 @@ check("0!", "0!", 1);
 check("3^2", "3^2", 9);
 check("two argument function", "pow(2, 10)", 1024);
 check("multi argument function", "max(4, 9)", 9);
+check("nCr(5, 2)", "ncr(5, 2)", 10);
+check("nPr(5, 2)", "npr(5, 2)", 20);
 
 console.log("Degrees mode");
 check("sin(30)", "sin(30)", 0.5, "deg");

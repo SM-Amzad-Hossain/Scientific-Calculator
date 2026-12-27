@@ -3,6 +3,7 @@ name: Build debug APK
 on:
   push:
     branches:
+      - main
       - arena/9cdc2ef7-scientific-calculator
 
 permissions:

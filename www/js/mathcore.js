@@ -175,7 +175,7 @@
           sin: 1, cos: 1, tan: 1, asin: 1, acos: 1, atan: 1,
           sinh: 1, cosh: 1, tanh: 1, log: 1, ln: 1, sqrt: 1,
           cbrt: 1, exp: 1, abs: 1, floor: 1, ceil: 1, round: 1,
-          pow: 2, atan2: 2, mod: 2, max: 2, min: 2,
+          pow: 2, atan2: 2, mod: 2, max: 2, min: 2, ncr: 2, npr: 2,
         };
         if (!Object.prototype.hasOwnProperty.call(arities, fn)) {
           throw new Error("Unknown function '" + fn + "'");
@@ -210,6 +210,16 @@
           case "mod": return a[0] % a[1];
           case "max": return Math.max(a[0], a[1]);
           case "min": return Math.min(a[0], a[1]);
+          case "ncr": {
+            const n = a[0], r = a[1];
+            if (r < 0 || r > n || !Number.isInteger(n) || !Number.isInteger(r)) throw new Error("Invalid nCr arguments");
+            return fact(n) / (fact(r) * fact(n - r));
+          }
+          case "npr": {
+            const n = a[0], r = a[1];
+            if (r < 0 || r > n || !Number.isInteger(n) || !Number.isInteger(r)) throw new Error("Invalid nPr arguments");
+            return fact(n) / fact(n - r);
+          }
           default: throw new Error("Unknown function '" + fn + "'");
         }
       }
