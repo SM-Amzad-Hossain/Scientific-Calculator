@@ -1,7 +1,7 @@
 {
-  "name": "Calc Pro — Scientific & Basic Calculator",
+  "name": "Calc Pro — CASIO Model Calculator",
   "short_name": "Calc Pro",
-  "description": "Modern scientific and basic calculator with a clean design.",
+  "description": "63 model-specific CASIO scientific, graphic, programmable, CAS-graphic and financial calculator profiles.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",

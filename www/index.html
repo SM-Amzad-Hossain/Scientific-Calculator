@@ -4,36 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0f1020" />
-  <meta name="description" content="Modern Scientific and Basic calculator — works on web and as an Android APK." />
-  <title>Calc Pro — Scientific &amp; Basic Calculator</title>
+  <meta name="description" content="Calc Pro — 63 CASIO scientific, graphic, programmable, CAS-graphic and financial calculator profiles for web and Android." />
+  <title>Calc Pro — CASIO Model Calculator</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon-512.png" />
   <link rel="icon" type="image/png" href="icon-192.png" sizes="192x192" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body data-theme="dark" data-mode="scientific" data-angle="rad">
+<body data-theme="dark" data-mode="scientific" data-angle="deg" data-profile="cw">
   <div class="app">
-    <!-- Top bar -->
     <header class="topbar">
       <div class="brand">
         <span class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="2" width="16" height="20" rx="2"></rect>
-            <line x1="8" y1="6" x2="16" y2="6"></line>
-            <line x1="8" y1="10" x2="8" y2="10"></line>
-            <line x1="12" y1="10" x2="12" y2="10"></line>
-            <line x1="16" y1="10" x2="16" y2="10"></line>
-            <line x1="8" y1="14" x2="8" y2="14"></line>
-            <line x1="12" y1="14" x2="12" y2="14"></line>
-            <line x1="16" y1="14" x2="16" y2="14"></line>
-            <line x1="8" y1="18" x2="12" y2="18"></line>
+          <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="2" width="16" height="20" rx="3"></rect>
+            <path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"></path>
           </svg>
         </span>
-        <span class="brand-name">Calc&nbsp;Pro</span>
+        <span class="brand-copy"><span class="brand-name">Calc&nbsp;Pro</span><span class="brand-subtitle">CASIO model collection</span></span>
       </div>
-
       <div class="topbar-actions">
-        <button id="modeToggle" class="pill" type="button" title="Switch calculator mode">
+        <button id="modeToggle" class="pill" type="button" title="Switch between scientific and basic keypad" aria-label="Switch calculator mode">
           <span class="pill-opt" data-mode-label="basic">Basic</span>
           <span class="pill-opt active" data-mode-label="scientific">Scientific</span>
         </button>
@@ -44,23 +35,71 @@
       </div>
     </header>
 
-    <!-- Display -->
-    <section class="display" id="display">
-      <div class="display-meta">
-        <button id="angleToggle" class="angle-toggle" type="button" title="Toggle radians / degrees">RAD</button>
-        <span id="status" class="status"></span>
-      </div>
-      <div class="expr" id="expr" aria-live="polite">0</div>
-      <div class="result" id="result"></div>
+    <section class="model-bar" aria-label="Choose a CASIO model">
+      <label class="model-select-label" for="modelSelect">
+        <span class="eyebrow">ACTIVE PROFILE</span>
+        <select id="modelSelect" aria-label="CASIO model"></select>
+      </label>
+      <button id="browserToggle" class="browse-button" type="button" aria-expanded="false" aria-controls="browserPanel">
+        <span class="browse-icon" aria-hidden="true">⌕</span>
+        <span>Browse <strong id="modelCount">63</strong></span>
+      </button>
     </section>
 
-    <!-- Keypad (rendered by JS) -->
-    <section class="keypad" id="keypad" aria-label="Calculator keys"></section>
+    <section id="browserPanel" class="browser-panel" hidden aria-label="CASIO model browser">
+      <div class="browser-controls">
+        <input id="modelSearch" type="search" placeholder="Search model or series…" autocomplete="off" aria-label="Search CASIO models" />
+        <select id="categoryFilter" aria-label="Filter by calculator category">
+          <option value="all">All categories</option>
+        </select>
+      </div>
+      <div class="browser-summary"><span id="browserResultCount">63 models</span><span>Select a model to load its interface</span></div>
+      <div id="modelResults" class="model-results"></div>
+    </section>
 
-    <footer class="hint">Built with modern web tech · Packaged for Android via Capacitor</footer>
+    <main class="calculator" id="calculator">
+      <div class="model-heading">
+        <div>
+          <span id="seriesName" class="series-name">ClassWiz CW</span>
+          <h1 id="modelName">fx-991CW</h1>
+        </div>
+        <span id="categoryBadge" class="category-badge">Standard scientific</span>
+      </div>
+
+      <section class="display" id="display" aria-label="Calculator display">
+        <div class="display-topline">
+          <span id="displaySeries" class="display-series">CLASSWIZ</span>
+          <span class="display-indicators"><span id="displayMemory" class="display-indicator">M</span><span id="displayAns" class="display-indicator">Ans</span></span>
+        </div>
+        <div class="display-meta">
+          <button id="angleToggle" class="angle-toggle" type="button" title="Toggle angle unit">DEG</button>
+          <span id="status" class="status" role="status"></span>
+        </div>
+        <div class="expr" id="expr" aria-live="polite">0</div>
+        <div class="result" id="result" aria-live="polite"></div>
+        <div class="display-footer"><span id="displayMode">MATH</span><span id="displayPrecision">10 + 2 digits</span></div>
+      </section>
+
+      <nav id="toolTabs" class="tool-tabs" aria-label="Calculator tools"></nav>
+      <section id="toolPanel" class="tool-panel" hidden aria-label="Calculator tool"></section>
+
+      <section class="keypad" id="keypad" aria-label="Calculator keys"></section>
+      <div class="keypad-footer">
+        <span id="profileHint">Natural Textbook Display · rounded keys</span>
+        <button id="resetButton" class="text-button" type="button">Reset</button>
+      </div>
+    </main>
+
+    <details class="model-details">
+      <summary>Model &amp; function profile <span aria-hidden="true">+</span></summary>
+      <div id="modelDetails" class="model-details-content"></div>
+    </details>
+
+    <footer class="hint">63 model-specific interfaces · Safe expression evaluation · Works offline and in the Android APK</footer>
   </div>
 
   <script src="js/mathcore.js"></script>
+  <script src="js/casio-models.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

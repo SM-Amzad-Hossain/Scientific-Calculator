@@ -1,13 +1,35 @@
-# Calc Pro — Scientific & Basic Calculator
+# Calc Pro — CASIO Model Calculator
 
-A modern calculator web app with two modes and Android APK packaging through Capacitor.
+A responsive calculator web app with **63 model-specific CASIO profiles**, offline PWA support, and Android APK packaging through Capacitor.
+
+## CASIO catalogue
+
+The all-category catalogue contains:
+
+- **49 standard scientific models** — MS, ES PLUS, ClassWiz EX, ClassWiz CW, and VN X listings, including packaging/colour variants and the eight EX variants.
+- **6 graphic models** — CG100, CG50, 7400GIII, 9750GII, 9860GIII, and 9860GII SD.
+- **1 CAS-graphic model** — CP400.
+- **4 programmable models** — 3650PII, 50FHII, 50F II, and 5800P.
+- **3 financial models** — FC-100V, FC-100V-2, and FC-200V-2.
+
+Use the model selector or **Browse 63** to search and filter the catalogue. Every listing has its own profile object containing:
+
+- display style and resolution metadata;
+- device colours, key shape, and key order;
+- scientific/basic keypads;
+- available functions and capability gates;
+- model/series-specific tools where supported.
+
+The interface includes CW/EX rounded keys, MS/ES PLUS rectangular keys, graphic and ClassPad display treatments, and financial/program layouts. It is an interactive model profile, not a claim of bit-for-bit hardware emulation; packaging and colour variants retain separate entries and appearance settings.
 
 ## Features
 
-- **Scientific mode:** trigonometry, logarithms, powers, roots, factorials, constants, parentheses, and angle selection (RAD/DEG).
-- **General / Basic mode:** a clean four-column keypad for everyday arithmetic.
-- Dark and light themes, keyboard input, remembered preferences, responsive layout, and offline PWA caching.
-- A safe recursive-descent expression parser; the app does not use `eval()`.
+- **Scientific and Basic modes**, with model-specific key layouts.
+- Safe recursive-descent expression parser; the app does not use `eval()`.
+- Trigonometry, logarithms, roots, powers, factorials, constants, and RAD/DEG/GRAD selection.
+- Model-gated statistics, equation solving, numerical calculus, base-n conversion, graphing, tables, variables, and memory.
+- Programmable-model expression sandbox and financial calculations, including FC-200V-2 bond/depreciation tools.
+- Searchable 63-model browser, dark/light app themes, keyboard input, remembered preferences, responsive layout, and offline PWA caching.
 
 ## Run the web app
 
@@ -20,13 +42,13 @@ npm run serve
 
 Open the preview URL shown in the terminal (the default is port `3000`). The server binds to `0.0.0.0`, so it also works in a hosted preview environment.
 
-## Run the math tests
+## Run the tests
 
 ```bash
 npm test
 ```
 
-The tests cover arithmetic, operator precedence, scientific functions, RAD/DEG conversion, factorials, and error handling.
+The suite covers the original arithmetic/parser tests, new statistics/variables/financial functions and profile gates, plus catalogue count, category, layout, and capability regression tests.
 
 ## Build an Android APK
 
@@ -65,7 +87,7 @@ android/app/build/outputs/apk/debug/app-debug.apk
 
 For a release build, configure signing in Android Studio and use `./gradlew assembleRelease`.
 
-> The web app, Capacitor configuration, tests, and build instructions are included here. An APK binary is not included because this workspace does not have Java or the Android SDK installed.
+The repository also includes a GitHub Actions debug-APK workflow. Push to the active Arena branch to build, upload the artifact, and publish a GitHub Release asset. A local APK is not required for web development.
 
 ## Project layout
 
@@ -73,11 +95,12 @@ For a release build, configure signing in Android Studio and use `./gradlew asse
 www/                    Web app and PWA assets
   index.html
   css/styles.css
-  js/mathcore.js        DOM-free expression evaluator
-  js/app.js             Calculator UI controller
+  js/mathcore.js        DOM-free safe expression evaluator
+  js/casio-models.js    63-model catalogue and per-model profiles
+  js/app.js             Profile-driven calculator UI controller
 scripts/build.js        Copies www/ to dist/ for Capacitor
 scripts/serve.js        Local static preview server
-test/mathcore.test.js   Node math tests
+test/                   Parser, extended math, and catalogue tests
 capacitor.config.ts     Android/WebView packaging configuration
 android/                Generated Capacitor Android native project
 ```
