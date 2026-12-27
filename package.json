@@ -1,0 +1,22 @@
+{
+  "name": "calc-pro",
+  "version": "1.0.0",
+  "description": "Modern Scientific & Basic calculator — web app packaged for Android via Capacitor.",
+  "private": true,
+  "scripts": {
+    "test": "node test/mathcore.test.js",
+    "serve": "node scripts/serve.js",
+    "build": "node scripts/build.js",
+    "cap:add": "npm run build && cap add android",
+    "cap:sync": "npm run build && cap sync android",
+    "android": "npm run cap:sync && cap open android"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  }
+}
