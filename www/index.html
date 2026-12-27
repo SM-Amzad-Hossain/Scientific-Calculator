@@ -3,218 +3,103 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#1e2228" />
-  <meta name="description" content="Casio Scientific Calculators — switch between MS, ES PLUS, ClassWiz EX, ClassWiz CW, Programmable, and Solar series designs." />
-  <title>CASIO Scientific Calculator</title>
+  <meta name="theme-color" content="#0f1020" />
+  <meta name="description" content="Calc Pro — 63 CASIO scientific, graphic, programmable, CAS-graphic and financial calculator profiles for web and Android." />
+  <title>Calc Pro — CASIO Model Calculator</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon-512.png" />
   <link rel="icon" type="image/png" href="icon-192.png" sizes="192x192" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body data-series="ms" data-theme="dark" data-angle="deg">
-  <div class="calc-shell">
-    <main class="calc-body" aria-label="Casio Scientific Calculator">
-      <!-- Faceplate Header -->
-      <header class="faceplate-header">
-        <div class="brand-col">
-          <div class="brand-row">
-            <span class="casio-logo">CASIO</span>
-            <button id="modelPickerBtn" class="model-btn" type="button" aria-haspopup="dialog" aria-expanded="false" title="Switch Casio series / model">
-              <span id="modelName" class="model-name">fx-100MS</span>
-              <span class="model-caret" aria-hidden="true">▾</span>
-            </button>
-          </div>
-          <div class="svpam-row">
-            <span id="seriesLabel" class="svpam-label">S-V.P.A.M.</span>
-            <span id="editionLabel" class="edition-label">2nd edition</span>
-          </div>
-        </div>
-        <button id="themeToggle" class="solar-panel" type="button" title="Toggle alternate finish" aria-label="Toggle calculator finish">
-          <span class="solar-cells">
-            <span></span><span></span><span></span><span></span>
-          </span>
-          <span id="powerText" class="solar-text">TWO WAY POWER</span>
+<body data-theme="dark" data-mode="scientific" data-angle="deg" data-profile="cw">
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="2" width="16" height="20" rx="3"></rect>
+            <path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"></path>
+          </svg>
+        </span>
+        <span class="brand-copy"><span class="brand-name">Calc&nbsp;Pro</span><span class="brand-subtitle">CASIO model collection</span></span>
+      </div>
+      <div class="topbar-actions">
+        <button id="modeToggle" class="pill" type="button" title="Switch between scientific and basic keypad" aria-label="Switch calculator mode">
+          <span class="pill-opt" data-mode-label="basic">Basic</span>
+          <span class="pill-opt active" data-mode-label="scientific">Scientific</span>
         </button>
-      </header>
+        <button id="themeToggle" class="icon-btn" type="button" title="Toggle light / dark theme" aria-label="Toggle theme">
+          <svg class="ic-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg class="ic-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+      </div>
+    </header>
 
-      <!-- Recessed LCD Screen -->
-      <section class="lcd-bezel">
-        <div class="lcd-screen" id="display">
-          <div class="lcd-indicators">
-            <div class="ind-left">
-              <span id="indShift" class="ind ind-shift">S</span>
-              <span id="indAlpha" class="ind ind-alpha">A</span>
-              <span id="indHyp" class="ind ind-hyp">HYP</span>
-              <span id="indMem" class="ind ind-mem">M</span>
-              <span id="indSto" class="ind ind-sto">STO</span>
-              <span id="indRcl" class="ind ind-rcl">RCL</span>
-            </div>
-            <div class="ind-right">
-              <button id="angleToggle" class="ind ind-angle active" type="button" title="Cycle DEG / RAD / GRAD">D</button>
-              <button id="indMath" class="ind ind-menu active" type="button" title="Open Display Settings &amp; STAT">SVPAM</button>
-            </div>
-          </div>
-          <div class="lcd-expr-wrap">
-            <div class="lcd-expr" id="expr" aria-live="polite"></div>
-          </div>
-          <div class="lcd-result" id="result">0.</div>
+    <section class="model-bar" aria-label="Choose a CASIO model">
+      <label class="model-select-label" for="modelSelect">
+        <span class="eyebrow">ACTIVE PROFILE</span>
+        <select id="modelSelect" aria-label="CASIO model"></select>
+      </label>
+      <button id="browserToggle" class="browse-button" type="button" aria-expanded="false" aria-controls="browserPanel">
+        <span class="browse-icon" aria-hidden="true">⌕</span>
+        <span>Browse <strong id="modelCount">63</strong></span>
+      </button>
+    </section>
+
+    <section id="browserPanel" class="browser-panel" hidden aria-label="CASIO model browser">
+      <div class="browser-controls">
+        <input id="modelSearch" type="search" placeholder="Search model or series…" autocomplete="off" aria-label="Search CASIO models" />
+        <select id="categoryFilter" aria-label="Filter by calculator category">
+          <option value="all">All categories</option>
+        </select>
+      </div>
+      <div class="browser-summary"><span id="browserResultCount">63 models</span><span>Select a model to load its interface</span></div>
+      <div id="modelResults" class="model-results"></div>
+    </section>
+
+    <main class="calculator" id="calculator">
+      <div class="model-heading">
+        <div>
+          <span id="seriesName" class="series-name">ClassWiz CW</span>
+          <h1 id="modelName">fx-991CW</h1>
         </div>
+        <span id="categoryBadge" class="category-badge">Standard scientific</span>
+      </div>
+
+      <section class="display" id="display" aria-label="Calculator display">
+        <div class="display-topline">
+          <span id="displaySeries" class="display-series">CLASSWIZ</span>
+          <span class="display-indicators"><span id="displayMemory" class="display-indicator">M</span><span id="displayAns" class="display-indicator">Ans</span></span>
+        </div>
+        <div class="display-meta">
+          <button id="angleToggle" class="angle-toggle" type="button" title="Toggle angle unit">DEG</button>
+          <span id="status" class="status" role="status"></span>
+        </div>
+        <div class="expr" id="expr" aria-live="polite">0</div>
+        <div class="result" id="result" aria-live="polite"></div>
+        <div class="display-footer"><span id="displayMode">MATH</span><span id="displayPrecision">10 + 2 digits</span></div>
       </section>
 
-      <!-- Top Control Row: SHIFT / ALPHA | REPLAY D-Pad | MODE / ON -->
-      <section class="control-row">
-        <div class="ctrl-pair">
-          <div class="ctrl-slot">
-            <span class="lbl-shift">SHIFT</span>
-            <button id="btnShift" class="ctrl-btn" type="button" aria-label="Shift"></button>
-          </div>
-          <div class="ctrl-slot">
-            <span class="lbl-alpha">ALPHA</span>
-            <button id="btnAlpha" class="ctrl-btn" type="button" aria-label="Alpha"></button>
-          </div>
-        </div>
+      <nav id="toolTabs" class="tool-tabs" aria-label="Calculator tools"></nav>
+      <section id="toolPanel" class="tool-panel" hidden aria-label="Calculator tool"></section>
 
-        <div class="replay-wrap" aria-label="Replay pad">
-          <div class="replay-pad">
-            <span id="replayLabel" class="replay-label">REPLAY</span>
-            <button id="replayUp" class="replay-dir replay-up" type="button" aria-label="Previous history">▲</button>
-            <button id="replayDown" class="replay-dir replay-down" type="button" aria-label="Next history">▼</button>
-            <button id="replayLeft" class="replay-dir replay-left" type="button" aria-label="Cursor left">◄</button>
-            <button id="replayRight" class="replay-dir replay-right" type="button" aria-label="Cursor right">►</button>
-          </div>
-        </div>
-
-        <div class="ctrl-pair">
-          <div class="ctrl-slot">
-            <span id="modeLabel" class="lbl-white">MODE <span class="lbl-shift-inline">CLR</span></span>
-            <button id="btnMode" class="ctrl-btn" type="button" aria-label="Mode DEG/RAD"></button>
-          </div>
-          <div class="ctrl-slot">
-            <span class="lbl-white">ON</span>
-            <button id="btnOn" class="ctrl-btn" type="button" aria-label="On / All Clear"></button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Scientific Keys (6 columns) -->
-      <section class="sci-keypad" id="sciKeypad" aria-label="Scientific keys"></section>
-
-      <!-- Main Numeric & Operator Keys (5 columns) -->
-      <section class="main-keypad" id="mainKeypad" aria-label="Numeric keypad"></section>
+      <section class="keypad" id="keypad" aria-label="Calculator keys"></section>
+      <div class="keypad-footer">
+        <span id="profileHint">Natural Textbook Display · rounded keys</span>
+        <button id="resetButton" class="text-button" type="button">Reset</button>
+      </div>
     </main>
-  </div>
 
-  <!-- Casio Series & Model Picker Drawer -->
-  <div id="seriesOverlay" class="series-overlay" hidden>
-    <div class="series-sheet" role="dialog" aria-modal="true" aria-labelledby="seriesTitle">
-      <div class="series-sheet-header">
-        <div>
-          <h2 id="seriesTitle" class="series-title">CASIO Models (<span id="modelCount">52</span>)</h2>
-          <p class="series-subtitle">Tap any model to apply its design</p>
-        </div>
-        <button id="seriesCloseBtn" class="series-close" type="button" aria-label="Close model picker">✕</button>
-      </div>
-      <div class="series-tools">
-        <div class="filter-bar">
-          <input id="seriesSearch" class="series-search" type="search" placeholder="Search model (e.g. 991, CW, 100MS)..." autocomplete="off" />
-          <button id="filterToggleBtn" class="filter-toggle-btn" type="button" aria-expanded="false" aria-controls="productFilterPanel">
-            <span class="filter-icon" aria-hidden="true">☰</span>
-            <span>Filter</span>
-            <span id="filterBadge" class="filter-badge" hidden>0</span>
-          </button>
-        </div>
-        <div id="seriesChips" class="series-chips" role="tablist" aria-label="Filter by category"></div>
-        <div id="productFilterPanel" class="product-panel-list-filter" hidden>
-          <div class="filter-group">
-            <div class="filter-group-title">Series</div>
-            <div id="filterSeriesGroup" class="filter-options"></div>
-          </div>
-          <div class="filter-group">
-            <div class="filter-group-title">Display Type</div>
-            <div id="filterDisplayGroup" class="filter-options"></div>
-          </div>
-          <div class="filter-group">
-            <div class="filter-group-title">Power Source</div>
-            <div id="filterPowerGroup" class="filter-options"></div>
-          </div>
-          <div class="filter-footer">
-            <span id="filterCountText" class="filter-count-text">Showing 52 of 52 models</span>
-            <button id="filterClearBtn" class="filter-clear-btn" type="button">Clear all</button>
-          </div>
-        </div>
-      </div>
-      <div id="seriesList" class="series-list"></div>
-    </div>
-  </div>
+    <details class="model-details">
+      <summary>Model &amp; function profile <span aria-hidden="true">+</span></summary>
+      <div id="modelDetails" class="model-details-content"></div>
+    </details>
 
-  <!-- Display Settings & STAT Drawer (FX-82MS-2-PK) -->
-  <div id="toolsOverlay" class="series-overlay" hidden>
-    <div class="series-sheet" role="dialog" aria-modal="true" aria-labelledby="toolsTitle">
-      <div class="series-sheet-header">
-        <div>
-          <h2 id="toolsTitle" class="series-title">Display Settings &amp; STAT</h2>
-          <p class="series-subtitle">Angle unit · Fix / Sci / Norm / ENG · DMS · Pol/Rec · SD</p>
-        </div>
-        <button id="toolsCloseBtn" class="series-close" type="button" aria-label="Close settings">✕</button>
-      </div>
-      <div class="tools-body">
-        <div class="tool-section">
-          <div id="modeSectionLabel" class="tool-label">Series Modes</div>
-          <div id="seriesModesRow" class="tool-btn-row"></div>
-        </div>
-        <div class="tool-section">
-          <div class="tool-label">Angle Unit</div>
-          <div class="tool-btn-row">
-            <button type="button" class="tool-chip" data-set-angle="deg">DEG (D)</button>
-            <button type="button" class="tool-chip" data-set-angle="rad">RAD (R)</button>
-            <button type="button" class="tool-chip" data-set-angle="grad">GRAD (G)</button>
-          </div>
-        </div>
-        <div class="tool-section">
-          <div class="tool-label">Number Format &amp; Engineering</div>
-          <div class="tool-btn-row">
-            <button type="button" class="tool-chip" data-set-fmt="norm">Norm</button>
-            <button type="button" class="tool-chip" data-set-fmt="fix">Fix</button>
-            <button type="button" class="tool-chip" data-set-fmt="sci">Sci</button>
-            <button type="button" class="tool-chip" data-set-fmt="eng">ENG</button>
-            <select id="fmtDigits" class="tool-select" aria-label="Format digits">
-              <option value="0">0</option><option value="1">1</option><option value="2" selected>2</option>
-              <option value="3">3</option><option value="4">4</option><option value="5">5</option>
-              <option value="6">6</option><option value="7">7</option><option value="8">8</option>
-              <option value="9">9</option>
-            </select>
-          </div>
-        </div>
-        <div class="tool-section">
-          <div class="tool-label">FX-82MS Quick Functions</div>
-          <div class="tool-btn-row">
-            <button type="button" class="tool-chip" id="btnDms">° ' " (DMS)</button>
-            <button type="button" class="tool-chip" data-ins-fn="ran()">Ran#</button>
-            <button type="button" class="tool-chip" data-ins-fn="pol(">Pol(</button>
-            <button type="button" class="tool-chip" data-ins-fn="rec(">Rec(</button>
-            <button type="button" class="tool-chip" data-ins-fn="rnd(">Rnd(</button>
-            <button type="button" class="tool-chip" data-ins-fn="asinh(">sinh⁻¹</button>
-            <button type="button" class="tool-chip" data-ins-fn="acosh(">cosh⁻¹</button>
-            <button type="button" class="tool-chip" data-ins-fn="atanh(">tanh⁻¹</button>
-          </div>
-        </div>
-        <div class="tool-section">
-          <div class="tool-label">STAT Data Editor (SD Mode)</div>
-          <input id="statInput" class="series-search" type="text" placeholder="Enter data: e.g. 10, 20, 30, 40" />
-          <div id="statResults" class="stat-grid"></div>
-        </div>
-        <div class="tool-section">
-          <div class="tool-label">Reset / Clear (CLR)</div>
-          <div class="tool-btn-row">
-            <button type="button" class="tool-chip" id="btnClrMem">Clear Memory (M)</button>
-            <button type="button" class="tool-chip" id="btnClrAll">Reset All (CLR)</button>
-          </div>
-        </div>
-      </div>
-    </div>
+    <footer class="hint">63 model-specific interfaces · Safe expression evaluation · Works offline and in the Android APK</footer>
   </div>
 
   <script src="js/mathcore.js"></script>
+  <script src="js/casio-models.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
