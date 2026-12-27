@@ -6,7 +6,7 @@ on:
       - arena/9cdc2ef7-scientific-calculator
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-apk:
@@ -43,3 +43,15 @@ jobs:
           name: calc-pro-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      - name: Publish APK release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p dist
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist/Calc-Pro-debug.apk
+          gh release create "calc-pro-debug-${GITHUB_RUN_NUMBER}" dist/Calc-Pro-debug.apk \
+            --repo "${GITHUB_REPOSITORY}" \
+            --target "${GITHUB_SHA}" \
+            --title "Calc Pro Debug APK #${GITHUB_RUN_NUMBER}" \
+            --notes "Debug APK built from commit ${GITHUB_SHA}."
