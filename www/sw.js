@@ -1,5 +1,5 @@
 /* Calc Pro service worker — offline caching for the web app and PWA. */
-const CACHE = "calcpro-v38";
+const CACHE = "calcpro-v51";
 const ASSETS = [
   ".",
   "index.html",
