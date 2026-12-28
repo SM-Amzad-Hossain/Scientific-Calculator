@@ -416,6 +416,23 @@
     if (model.variant === "BK") model.theme.accent = "#777d86";
     if (model.variant === "PK") model.theme.accent = model.series === "cw" ? "#e1a65d" : model.theme.accent;
     if (model.sd) model.theme.accent = "#8fc9e8";
+    if (model.id === "fx-100ms" || model.id === "fx-100ms-2") {
+      Object.assign(model.theme, {
+        device: "#4a4354",
+        deviceEdge: "#1f1b26",
+        key: "#181a1e",
+        keyText: "#f7f8fa",
+        number: "#9b9ca2",
+        operator: "#9b9ca2",
+        operatorText: "#ffffff",
+        fn: "#181a1e",
+        fnText: "#f7f8fa",
+        accent: "#3bd3a7",
+        lcd: "#e0e4de",
+        lcdText: "#141715",
+        radius: "6px",
+      });
+    }
     model.layoutName = model.seriesInfo.keys + " / " + model.series + "-" + model.tier + (model.variant ? "-" + model.variant : "") + " keypad";
     model.layouts = { scientific: rowsFor(model), basic: basicRows() };
     model.functionSummary = functionSummary(model, model.functions);

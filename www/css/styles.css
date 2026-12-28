@@ -358,3 +358,1012 @@ body[data-profile="cas-graphic"] .key { border-radius: 10px; }
   .calculator { padding: 22px; }
   .key { min-height: 52px; }
 }
+
+/* ============================================================
+   GLOBAL FULL-SCREEN MODE — ALL 63 CASIO MODELS
+   Every model fills 100% of the viewport edge-to-edge.
+   Tap the model name (e.g. fx-100MS / fx-991CW) to switch models.
+   ============================================================ */
+html, body {
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #14111a;
+}
+.topbar,
+.model-bar,
+.model-details,
+.hint {
+  display: none !important;
+}
+.app {
+  width: 100%;
+  max-width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100dvh;
+  padding: 0;
+  margin: 0;
+  gap: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.calculator {
+  width: 100%;
+  max-width: 100%;
+  flex: 1 1 auto;
+  height: 100%;
+  margin: 0;
+  padding: calc(14px + var(--safe-top)) 14px calc(12px + var(--safe-bottom));
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.calculator::before { display: none; }
+.model-heading {
+  flex: 0 0 auto;
+  margin: 0 2px 10px;
+}
+.model-heading h1 {
+  cursor: pointer;
+  user-select: none;
+}
+.display {
+  flex: 0 0 auto;
+  min-height: 145px;
+}
+.tool-tabs {
+  flex: 0 0 auto;
+  margin: 10px 0 0;
+}
+.keypad {
+  flex: 1 1 auto;
+  margin-top: 10px;
+  align-content: stretch;
+  grid-auto-rows: 1fr;
+}
+.key {
+  min-height: 0;
+  height: 100%;
+}
+.keypad-footer {
+  flex: 0 0 auto;
+  margin-top: 8px;
+}
+.tool-panel {
+  position: fixed;
+  inset: auto 12px calc(12px + var(--safe-bottom)) 12px;
+  max-height: 55dvh;
+  overflow: auto;
+  z-index: 50;
+  margin: 0;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+}
+.browser-panel {
+  position: fixed;
+  inset: calc(20px + var(--safe-top)) 12px auto 12px;
+  max-height: 76dvh;
+  overflow: auto;
+  z-index: 80;
+  background: rgba(20, 18, 28, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85);
+}
+
+/* ============================================================
+   EXACT CASIO fx-100MS S-V.P.A.M. FACEPLATE REPLICA
+   Activated when body[data-exact="fx100ms"] (fx-100MS / fx-100MS-2)
+   and mode is scientific.
+   FULL-SCREEN MODE: fills the entire phone viewport edge-to-edge.
+   ============================================================ */
+
+.fx100ms-shell { display: none; }
+
+body[data-exact="fx100ms"][data-mode="scientific"] .tool-tabs {
+  display: none !important;
+}
+body[data-exact="fx100ms"][data-mode="scientific"] .calculator {
+  padding: 0;
+  background: transparent;
+}
+body[data-exact="fx100ms"][data-mode="scientific"] .calculator::before {
+  display: none;
+}
+body[data-exact="fx100ms"][data-mode="scientific"] .model-heading,
+body[data-exact="fx100ms"][data-mode="scientific"] .display,
+body[data-exact="fx100ms"][data-mode="scientific"] .keypad,
+body[data-exact="fx100ms"][data-mode="scientific"] .keypad-footer {
+  display: none !important;
+}
+body[data-exact="fx100ms"][data-mode="scientific"] .fx100ms-shell {
+  display: flex;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+}
+body[data-exact="fx100ms"][data-mode="scientific"] .tool-panel {
+  position: fixed;
+  inset: auto 12px calc(12px + var(--safe-bottom)) 12px;
+  max-height: 55dvh;
+  overflow: auto;
+  z-index: 50;
+  margin: 0;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+}
+body[data-exact="fx100ms"][data-mode="scientific"] .browser-panel {
+  position: fixed;
+  inset: calc(20px + var(--safe-top)) 12px auto 12px;
+  max-height: 76dvh;
+  overflow: auto;
+  z-index: 80;
+  background: rgba(20, 18, 28, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85);
+}
+.fx-model-trigger {
+  background: transparent;
+  border: 0;
+  padding: 2px 3px;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: opacity 0.15s, background 0.15s;
+}
+.fx-model-trigger:active {
+  opacity: 0.72;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Outer physical calculator chassis — full screen */
+.fx-body {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0;
+  padding: 0 0 calc(8px + var(--safe-bottom));
+  color: #f4f4f6;
+  background:
+    linear-gradient(90deg,
+      #1a1721 0%,
+      #342f3d 4%,
+      #4c4556 12%,
+      #554d5f 24%,
+      #4e4658 50%,
+      #494153 76%,
+      #3d3646 88%,
+      #2b2633 95%,
+      #17141d 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.16),
+    inset 0 -8px 16px rgba(0, 0, 0, 0.45),
+    inset 5px 0 10px rgba(0, 0, 0, 0.42),
+    inset -5px 0 10px rgba(0, 0, 0, 0.42);
+  border: 0;
+  user-select: none;
+  overflow: hidden;
+}
+
+/* Glossy side rails like the real fx-100MS housing */
+.fx-body::before,
+.fx-body::after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  bottom: 32px;
+  width: 6px;
+  pointer-events: none;
+  z-index: 3;
+}
+.fx-body::before {
+  left: 0;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(90deg, rgba(255,255,255,0.16), rgba(0,0,0,0.45));
+}
+.fx-body::after {
+  right: 0;
+  border-radius: 4px 0 0 4px;
+  background: linear-gradient(270deg, rgba(255,255,255,0.14), rgba(0,0,0,0.48));
+}
+
+/* Upper glossy black bezel — clean exact fx-100MS geometry */
+.fx-bezel {
+  position: relative;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: calc(62px + var(--safe-top)) 22px 50px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 6%, transparent 16%),
+    linear-gradient(180deg, #0b0b0e 0%, #030304 52%, #08080b 100%);
+  border-radius: 0 0 36px 36px / 0 0 22px 22px;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.16),
+    inset 4px 0 10px rgba(0, 0, 0, 0.88),
+    inset -4px 0 10px rgba(0, 0, 0, 0.88),
+    0 2px 0 rgba(255, 255, 255, 0.1),
+    0 6px 14px rgba(0, 0, 0, 0.56);
+  z-index: 1;
+}
+
+/* Smooth curved collar seamlessly meeting the circular REPLAY cradle */
+.fx-bezel::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 22px;
+  border-radius: 60px 60px 0 0 / 22px 22px 0 0;
+  background:
+    linear-gradient(180deg, #524a5e 0%, #4e4658 100%);
+  box-shadow:
+    0 -2px 4px rgba(0, 0, 0, 0.85),
+    inset 0 1px 1px rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Subtle metallic top sheen across the very top edge */
+.fx-bezel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 14px;
+  height: 4px;
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.05), rgba(255,255,255,0.34), rgba(255,255,255,0.05));
+  pointer-events: none;
+}
+
+/* Header row: CASIO | SCIENTIFIC CALCULATOR fx-100MS */
+.fx-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 28px;
+  padding: 0 2px;
+}
+.fx-casio-logo {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+.fx-model-title {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  color: #ebedf0;
+  white-space: nowrap;
+}
+.fx-sci-label {
+  font-family: "Arial", "Helvetica Neue", sans-serif;
+  font-size: 0.49rem;
+  font-weight: 700;
+  letter-spacing: 0.45px;
+  text-transform: uppercase;
+  opacity: 0.92;
+}
+.fx-model-name {
+  font-family: "Georgia", "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: -0.2px;
+  color: #f7f8fa;
+}
+
+/* Signature teal S-V.P.A.M. emblem */
+.fx-svpam {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 0 16px;
+  line-height: 1;
+}
+
+/* Recessed LCD display panel */
+.fx-lcd-frame {
+  padding: 3px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #000 0%, #242628 100%);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.95);
+}
+.fx-lcd {
+  position: relative;
+  min-height: 116px;
+  padding: 7px 12px 8px;
+  border-radius: 4px;
+  background:
+    linear-gradient(180deg, #dde3dd 0%, #e7ece7 14%, #eaefea 86%, #dae1da 100%);
+  color: #141816;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.28),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.65);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  cursor: default;
+}
+
+/* Top indicator row inside LCD */
+.fx-lcd-indicators {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-height: 12px;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 0.56rem;
+  font-weight: 900;
+  line-height: 1;
+  color: rgba(20, 24, 22, 0.2);
+  letter-spacing: 0.2px;
+}
+.fx-ind-left {
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.fx-ind {
+  padding: 1px 2.5px;
+  border-radius: 1.5px;
+  transition: color 0.1s, background 0.1s;
+}
+.fx-ind.on {
+  color: #111513;
+}
+.fx-ind.boxed.on {
+  background: #141816;
+  color: #e4e8e3;
+}
+.fx-ind-angle {
+  cursor: pointer;
+}
+.fx-lcd-status {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: "Consolas", monospace;
+  font-size: 0.52rem;
+  font-weight: 700;
+  color: #7a1c24;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* LCD top line: 5x7 dot-matrix style expression */
+.fx-lcd-expr-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+  gap: 4px;
+  margin-top: 2px;
+}
+.fx-lcd-expr {
+  flex: 1;
+  min-width: 0;
+  font-family: "Consolas", "Lucida Console", "Courier New", monospace;
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1.08;
+  color: #111614;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0.6px 0.6px 0 rgba(0, 0, 0, 0.16);
+}
+.fx-lcd-arrows {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.5rem;
+  line-height: 0.9;
+  color: rgba(20, 24, 22, 0.22);
+}
+.fx-lcd-arrows .on { color: #111614; }
+
+/* LCD bottom line: 7-segment style result with ×10 exponent */
+.fx-lcd-result-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 4px;
+  min-height: 36px;
+}
+.fx-lcd-result {
+  font-family: "Bahnschrift", "DIN Condensed", "Arial Narrow", "Roboto Condensed", "Consolas", sans-serif;
+  font-size: 2.08rem;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 1.2px;
+  line-height: 0.96;
+  color: #101412;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0.8px 0.8px 0 rgba(0, 0, 0, 0.14);
+}
+.fx-lcd-sci {
+  display: none;
+  align-items: flex-start;
+  gap: 2px;
+  margin-bottom: 2px;
+  color: #101412;
+}
+.fx-lcd-sci.active {
+  display: inline-flex;
+}
+.fx-lcd-x10 {
+  font-family: "Arial Narrow", sans-serif;
+  font-size: 0.56rem;
+  font-weight: 900;
+  align-self: flex-end;
+  margin-bottom: 2px;
+  letter-spacing: -0.3px;
+}
+.fx-lcd-exp {
+  font-family: "Bahnschrift", "Arial Narrow", "Consolas", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 0.9;
+  margin-top: -10px;
+}
+
+.fx-lcd.off .fx-lcd-expr,
+.fx-lcd.off .fx-lcd-result,
+.fx-lcd.off .fx-lcd-sci,
+.fx-lcd.off .fx-lcd-indicators,
+.fx-lcd.off .fx-lcd-arrows {
+  opacity: 0;
+}
+.fx-lcd.menu-mode .fx-lcd-expr {
+  font-size: 1.05rem;
+  letter-spacing: 0.4px;
+  text-align: center;
+  white-space: pre;
+}
+.fx-lcd.menu-mode .fx-lcd-result {
+  font-family: "Consolas", "Courier New", monospace;
+  font-style: normal;
+  font-size: 1.15rem;
+  letter-spacing: 0.6px;
+  text-align: center;
+  white-space: pre;
+  width: 100%;
+}
+
+/* ---------- Keypad area container ---------- */
+.fx-pad {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0 16px 2px;
+  z-index: 2;
+}
+
+/* Multi-color legend tokens */
+.fx-lg-gold { color: #e2b438; }
+.fx-lg-red  { color: #d85b6a; }
+.fx-lg-cyan { color: #4ec4b2; }
+.fx-lg-white { color: #ebedf0; }
+
+/* ---------- Control Row + REPLAY Pad ---------- */
+.fx-control-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  align-items: start;
+  gap: 6px;
+  margin-top: -14px;
+  margin-bottom: -14px;
+  z-index: 4;
+}
+.fx-pill-pair {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 34px;
+}
+.fx-pill-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  flex: 1;
+}
+.fx-pill-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  line-height: 1;
+}
+.fx-pill-btn {
+  width: 100%;
+  max-width: 44px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1px solid #3c3a44;
+  background: linear-gradient(180deg, #fafbfc 0%, #e4e6e9 58%, #c9ccd2 100%);
+  box-shadow:
+    0 3px 0 #1b1821,
+    0 4px 6px rgba(0, 0, 0, 0.48),
+    inset 0 1px 1px #ffffff;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.06s, box-shadow 0.06s, filter 0.1s;
+}
+.fx-pill-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #1b1821, 0 2px 3px rgba(0, 0, 0, 0.4);
+}
+.fx-pill-btn.active {
+  box-shadow:
+    0 1px 0 #1b1821,
+    0 0 8px rgba(226, 180, 56, 0.65),
+    inset 0 1px 2px rgba(0, 0, 0, 0.2);
+  filter: brightness(0.96);
+}
+
+/* Iconic circular silver-white 4-way REPLAY pad inside sculpted recessed cradle */
+.fx-replay-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+  position: relative;
+  z-index: 5;
+}
+.fx-replay-cradle {
+  width: 114px;
+  height: 96px;
+  border-radius: 50% / 48%;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  box-shadow: none;
+}
+.fx-replay-ring {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50% / 47%;
+  background:
+    radial-gradient(circle at 50% 26%, #ffffff 0%, #f1f3f6 40%, #dbdfe5 74%, #c4c8cf 100%);
+  border: 0;
+  box-shadow:
+    0 4px 0 #26222e,
+    0 7px 14px rgba(0, 0, 0, 0.48),
+    inset 0 2px 4px rgba(255, 255, 255, 0.95),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.fx-replay-copy {
+  font-size: 0.48rem;
+  font-weight: 900;
+  color: #e2b438;
+  letter-spacing: 0.6px;
+  line-height: 1;
+  margin-top: -5px;
+  pointer-events: none;
+}
+.fx-replay-text {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #9ea4ad;
+  letter-spacing: 0.6px;
+  line-height: 1.1;
+  margin-top: 2px;
+  pointer-events: none;
+}
+.fx-replay-btn {
+  position: absolute;
+  border: 0;
+  background: transparent;
+  color: #adb3bc;
+  font-size: 0.52rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 6px;
+  display: grid;
+  place-items: center;
+  transition: color 0.1s, transform 0.08s;
+}
+.fx-replay-btn:hover { color: #525861; }
+.fx-replay-btn:active { transform: scale(0.9); }
+.fx-replay-up    { top: 1px; left: 50%; transform: translateX(-50%); }
+.fx-replay-down  { bottom: 1px; left: 50%; transform: translateX(-50%); }
+.fx-replay-left  { left: 4px; top: 50%; transform: translateY(-50%); }
+.fx-replay-right { right: 4px; top: 50%; transform: translateY(-50%); }
+
+/* ---------- Scientific Key Rows (6 columns, dark glossy black) ---------- */
+.fx-sci-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: 7px;
+  row-gap: 6px;
+  margin-top: 8px;
+  flex: 1 1 auto;
+  align-content: space-evenly;
+}
+.fx-sci-spacer {
+  grid-column: span 2;
+  min-height: 1px;
+}
+
+.fx-key-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+}
+.fx-key-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  min-height: 12px;
+  padding: 0 1px 2px;
+  font-size: 0.5rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  gap: 2px;
+}
+.fx-key-top.center { justify-content: center; }
+.fx-key-top .fx-lg-gold,
+.fx-key-top .fx-lg-red,
+.fx-key-top .fx-lg-cyan {
+  letter-spacing: -0.2px;
+}
+.fx-key-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 9px;
+  padding-top: 2px;
+  font-size: 0.45rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Dark glossy black rounded-rect scientific button */
+.fx-btn-num svg, .fx-casio-logo svg, .fx-svpam svg {
+  display: block;
+}
+.fx-btn-sci {
+  position: relative;
+  height: 31px;
+  width: 100%;
+  border-radius: 7px;
+  border: 1px solid #09090b;
+  background:
+    linear-gradient(180deg, #34363c 0%, #1b1c20 22%, #111215 72%, #202126 100%);
+  color: #f4f5f7;
+  font-family: "Arial", "Helvetica Neue", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0 1px;
+  box-shadow:
+    0 3px 0 #0a090d,
+    0 4px 6px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform 0.06s, box-shadow 0.06s, filter 0.1s;
+}
+.fx-btn-sci:hover { filter: brightness(1.16); }
+.fx-btn-sci:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #0a090d, 0 2px 3px rgba(0, 0, 0, 0.45);
+}
+.fx-btn-sci.italic { font-style: italic; font-family: "Georgia", serif; font-size: 0.78rem; }
+.fx-btn-sci.sm { font-size: 0.62rem; letter-spacing: -0.3px; }
+.fx-btn-sci.active-mod {
+  box-shadow:
+    0 2px 0 #0a090d,
+    0 0 8px rgba(59, 211, 167, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.fx-btn-sci sup { font-size: 0.52em; line-height: 0; vertical-align: super; margin-left: 0.5px; }
+.fx-btn-sci sub { font-size: 0.52em; line-height: 0; vertical-align: sub; }
+
+/* ---------- Numeric Key Rows (5 columns, silver-grey + pink DEL/AC) ---------- */
+.fx-num-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: 8px;
+  row-gap: 6px;
+  margin-top: 8px;
+  flex: 1 1 auto;
+  align-content: space-evenly;
+}
+
+.fx-btn-num {
+  position: relative;
+  height: 44px;
+  width: 100%;
+  border-radius: 7px 7px 8px 8px;
+  border: 1px solid #3c3a43;
+  background:
+    linear-gradient(180deg, #b8b9be 0%, #a1a2a7 20%, #8f9096 76%, #9fa0a6 100%);
+  color: #ffffff;
+  font-family: "Arial", "Helvetica Neue", sans-serif;
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.28);
+  box-shadow:
+    0 3px 0 #312f38,
+    0 5px 7px rgba(0, 0, 0, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.16);
+  transition: transform 0.06s, box-shadow 0.06s, filter 0.1s;
+}
+.fx-btn-num:hover { filter: brightness(1.08); }
+.fx-btn-num:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #312f38, 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+.fx-btn-num.op {
+  font-size: 1.24rem;
+  font-weight: 600;
+}
+.fx-btn-num.word {
+  font-size: 0.85rem;
+  letter-spacing: -0.2px;
+}
+
+/* Signature dusty coral-pink DEL & AC buttons */
+.fx-btn-num.pink {
+  border-color: #632732;
+  background:
+    linear-gradient(180deg, #dd7582 0%, #c95d6b 26%, #b84d5b 78%, #c75a68 100%);
+  box-shadow:
+    0 3px 0 #5b222c,
+    0 5px 7px rgba(0, 0, 0, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.2);
+  font-size: 0.92rem;
+  letter-spacing: 0.2px;
+}
+
+/* Subtle responsive scaling for narrower screens */
+@media (max-width: 420px) {
+  .fx-bezel { padding: calc(58px + var(--safe-top)) 20px 46px; margin: 0; border-radius: 0 0 30px 30px / 0 0 20px 20px; }
+  .fx-brand-row { margin-bottom: 24px; }
+  .fx-svpam { margin-bottom: 14px; }
+  .fx-bezel::after { width: 112px; height: 20px; }
+  .fx-pad { padding: 0 12px 2px; }
+  .fx-sci-grid { column-gap: 5px; row-gap: 4px; }
+  .fx-num-grid { column-gap: 6px; row-gap: 5px; }
+  .fx-replay-cradle { width: 108px; height: 90px; padding: 0; }
+  .fx-btn-sci { height: 32px; font-size: 0.68rem; }
+  .fx-btn-num { height: 42px; font-size: 1.04rem; }
+  .fx-lcd-result { font-size: 2.05rem; }
+  .fx-lcd-expr { font-size: 1.24rem; }
+  .fx-key-top { font-size: 0.45rem; }
+}
+
+/* ============================================================
+   OFFICIAL CASIO SERIES & VARIANT HARDWARE THEMES (ALL 63 MODELS)
+   Matches https://www.casio.com/intl/scientific-calculators/
+   ============================================================ */
+
+.fx-emblem-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.fx-emblem-row .fx-svpam {
+  margin: 0;
+}
+.fx-solar {
+  width: 68px;
+  height: 18px;
+  border-radius: 3px;
+  border: 1px solid rgba(255,255,255,0.22);
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.16) 0 1px, transparent 1px 17px),
+    linear-gradient(180deg, #3b2a26 0%, #241916 55%, #1c1311 100%);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.85);
+  flex: 0 0 auto;
+}
+.fx-emblem-text {
+  font-family: "Arial Black", "Helvetica Neue", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #32d1a3;
+}
+.fx-emblem-es { color: #e2e8f0; letter-spacing: 1.2px; font-size: 0.64rem; }
+.fx-emblem-cw { color: #f1f5f9; letter-spacing: 2.6px; font-size: 0.74rem; }
+.fx-emblem-cg { color: #5bc7ee; letter-spacing: 1.6px; font-size: 0.66rem; }
+.fx-emblem-prog { color: #9fd8b5; letter-spacing: 1.4px; font-size: 0.64rem; }
+.fx-emblem-fin { color: #7ccca9; letter-spacing: 1px; font-size: 0.6rem; }
+
+/* fx-MS 2nd Edition: deeper matte charcoal-black */
+.fx-body.fx-series-ms.fx-gen-2 {
+  background: linear-gradient(90deg, #101114 0%, #212329 8%, #2a2d34 50%, #212329 92%, #101114 100%);
+}
+.fx-body.fx-series-ms.fx-gen-2 .fx-bezel::after {
+  background: linear-gradient(180deg, #2a2d34 0%, #262930 100%);
+}
+
+/* fx-ES PLUS: iconic brushed metallic silver/light-grey chassis + blue/orange DEL/AC */
+.fx-body.fx-series-esplus {
+  background: linear-gradient(90deg, #a7adb4 0%, #cfd5dc 8%, #dde2e8 50%, #cfd5dc 92%, #a7adb4 100%);
+}
+.fx-body.fx-series-esplus .fx-bezel::after {
+  background: linear-gradient(180deg, #d7dce2 0%, #cfd5dc 100%);
+}
+.fx-body.fx-series-esplus .fx-btn-num {
+  background: linear-gradient(180deg, #f8fafc 0%, #e7ebf0 60%, #d4dae2 100%);
+  color: #1f2730;
+  border-color: #9ba3ad;
+}
+.fx-body.fx-series-esplus .fx-btn-num svg { fill: #1f2730; }
+.fx-body.fx-series-esplus .fx-btn-num.pink {
+  background: linear-gradient(180deg, #ec8f3a 0%, #d9731e 75%, #c56213 100%);
+  color: #fff;
+  border-color: #8c450d;
+}
+.fx-body.fx-series-esplus .fx-btn-sci {
+  background: linear-gradient(180deg, #4b525c 0%, #2d3239 40%, #23272d 100%);
+}
+
+/* ClassWiz EX: carbon-black body, crisp white numeric keys, iconic BLUE DEL/AC */
+.fx-body.fx-series-ex {
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 5px),
+    linear-gradient(90deg, #131519 0%, #22252b 8%, #2a2e36 50%, #22252b 92%, #131519 100%);
+}
+.fx-body.fx-series-ex .fx-bezel::after {
+  background: linear-gradient(180deg, #2a2e36 0%, #242830 100%);
+}
+.fx-body.fx-series-ex .fx-btn-num {
+  background: linear-gradient(180deg, #ffffff 0%, #edf0f4 60%, #d9dfe6 100%);
+  color: #1c222a;
+  border-color: #8e96a0;
+  border-radius: 9px;
+}
+.fx-body.fx-series-ex .fx-btn-num svg { fill: #1c222a; }
+.fx-body.fx-series-ex .fx-btn-num.pink {
+  background: linear-gradient(180deg, #3c7ad8 0%, #2b60b5 75%, #234e94 100%);
+  color: #fff;
+  border-color: #1a3b73;
+}
+.fx-body.fx-series-ex .fx-btn-sci { border-radius: 10px; }
+
+/* ClassWiz CW & VN X: sleek modern matte slate + rounded pebble keys */
+.fx-body.fx-series-cw,
+.fx-body.fx-series-vnx {
+  background: linear-gradient(90deg, #16181e 0%, #242832 8%, #2c303b 50%, #242832 92%, #16181e 100%);
+}
+.fx-body.fx-series-cw .fx-bezel::after,
+.fx-body.fx-series-vnx .fx-bezel::after {
+  background: linear-gradient(180deg, #2c303b 0%, #262a34 100%);
+}
+.fx-body.fx-series-cw .fx-btn-num,
+.fx-body.fx-series-vnx .fx-btn-num {
+  background: linear-gradient(180deg, #ffffff 0%, #eef1f5 62%, #d8dde4 100%);
+  color: #1f242d;
+  border-color: #8f96a1;
+  border-radius: 999px;
+}
+.fx-body.fx-series-cw .fx-btn-num svg,
+.fx-body.fx-series-vnx .fx-btn-num svg { fill: #1f242d; }
+.fx-body.fx-series-cw .fx-btn-num.pink,
+.fx-body.fx-series-vnx .fx-btn-num.pink {
+  background: linear-gradient(180deg, #4b617a 0%, #374a60 75%, #2d3e52 100%);
+  color: #fff;
+  border-color: #1f2c3c;
+}
+.fx-body.fx-series-cw .fx-btn-sci,
+.fx-body.fx-series-vnx .fx-btn-sci {
+  border-radius: 999px;
+  background: linear-gradient(180deg, #454b58 0%, #2d323d 50%, #232730 100%);
+}
+.fx-body.fx-series-cw .fx-lcd,
+.fx-body.fx-series-vnx .fx-lcd {
+  background: linear-gradient(180deg, #e7ece8 0%, #f1f4f2 50%, #e4eae5 100%);
+}
+
+/* Graphic / CG / ClassPad II */
+.fx-body.fx-series-cg,
+.fx-body.fx-series-graphic,
+.fx-body.fx-series-cp {
+  background: linear-gradient(90deg, #101722 0%, #1d2838 8%, #253347 50%, #1d2838 92%, #101722 100%);
+}
+.fx-body.fx-series-cg .fx-bezel::after,
+.fx-body.fx-series-graphic .fx-bezel::after,
+.fx-body.fx-series-cp .fx-bezel::after {
+  background: linear-gradient(180deg, #253347 0%, #1f2b3d 100%);
+}
+.fx-body.fx-series-cg .fx-lcd,
+.fx-body.fx-series-cp .fx-lcd {
+  min-height: 118px;
+  background: linear-gradient(135deg, #d7f0eb 0%, #cde4f5 52%, #daf2df 100%);
+}
+.fx-body.fx-series-graphic .fx-lcd {
+  min-height: 108px;
+  background: linear-gradient(180deg, #c6dcd0 0%, #d4e6db 55%, #c1d8cb 100%);
+}
+.fx-body.fx-series-cg .fx-btn-num.pink,
+.fx-body.fx-series-graphic .fx-btn-num.pink,
+.fx-body.fx-series-cp .fx-btn-num.pink {
+  background: linear-gradient(180deg, #4b8bd4 0%, #3169ad 75%, #265691 100%);
+  border-color: #1c3f6b;
+}
+
+/* Programmable: gunmetal graphite */
+.fx-body.fx-series-program {
+  background: linear-gradient(90deg, #181a1d 0%, #2b2e33 8%, #36393f 50%, #2b2e33 92%, #181a1d 100%);
+}
+.fx-body.fx-series-program .fx-bezel::after {
+  background: linear-gradient(180deg, #36393f 0%, #2f3238 100%);
+}
+
+/* Financial Consultant: deep teal-charcoal metallic */
+.fx-body.fx-series-financial {
+  background: linear-gradient(90deg, #111c1e 0%, #203134 8%, #283c40 50%, #203134 92%, #111c1e 100%);
+}
+.fx-body.fx-series-financial .fx-bezel::after {
+  background: linear-gradient(180deg, #283c40 0%, #223438 100%);
+}
+
+/* Official colour variants: -PK (Pink), -BU (Blue), -BK (Black) */
+.fx-body.fx-var-pk {
+  background: linear-gradient(90deg, #a66c7f 0%, #d18ea4 8%, #dfa1b5 50%, #d18ea4 92%, #a66c7f 100%);
+}
+.fx-body.fx-var-pk .fx-bezel::after {
+  background: linear-gradient(180deg, #d796ab 0%, #cf8ca2 100%);
+}
+.fx-body.fx-var-bu {
+  background: linear-gradient(90deg, #26486e 0%, #3c6999 8%, #4778ab 50%, #3c6999 92%, #26486e 100%);
+}
+.fx-body.fx-var-bu .fx-bezel::after {
+  background: linear-gradient(180deg, #4271a3 0%, #3b6898 100%);
+}
+.fx-body.fx-var-bk {
+  background: linear-gradient(90deg, #101114 0%, #1d1f24 8%, #25282f 50%, #1d1f24 92%, #101114 100%);
+}
+.fx-body.fx-var-bk .fx-bezel::after {
+  background: linear-gradient(180deg, #25282f 0%, #1f2228 100%);
+}

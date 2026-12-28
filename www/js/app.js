@@ -20,10 +20,10 @@
     displaySeries: $("displaySeries"), displayMemory: $("displayMemory"), displayAns: $("displayAns"),
     displayMode: $("displayMode"), displayPrecision: $("displayPrecision"), profileHint: $("profileHint"),
     toolTabs: $("toolTabs"), toolPanel: $("toolPanel"), modelDetails: $("modelDetails"),
-    resetButton: $("resetButton"),
+    resetButton: $("resetButton"), fx100msShell: $("fx100msShell"),
   };
 
-  const DEFAULT_MODEL = "fx-991cw";
+  const DEFAULT_MODEL = "fx-100ms";
   const state = {
     modelId: DEFAULT_MODEL,
     mode: "scientific",
@@ -36,6 +36,11 @@
     justEvaluated: false,
     shift: false,
     alpha: false,
+    hyp: false,
+    sto: false,
+    sciFormat: false,
+    modeMenu: 0, // 0=off, 1=COMP/SD/REG, 2=Deg/Rad/Gra, 3=Fix/Sci/Norm, 4=CLR(Mcl/Mode/All)
+    historyIndex: -1,
     displayOff: false,
     status: "",
     memory: 0,
@@ -117,6 +122,69 @@
     } catch (_) { /* Preferences are optional. */ }
   }
 
+  function isExactFx100ms() {
+    return true;
+  }
+
+  function hasSolarPanel(model) {
+    if (model.series === "cw" && (model.tier === "991" || model.tier === "85")) return true;
+    if (model.series === "ex" && (model.tier === "991" || model.tier === "85")) return true;
+    if (model.series === "esplus" && (model.tier === "991" || model.tier === "85")) return true;
+    if (model.series === "ms" && (model.tier === "991" || model.tier === "85")) return true;
+    if (model.series === "financial" && model.tier === "200V") return true;
+    return false;
+  }
+
+  function seriesHeaderLabel(model) {
+    switch (model.series) {
+      case "cg": return "COLOUR GRAPHING";
+      case "graphic": return "GRAPHING CALCULATOR";
+      case "cp": return "ClassPad II CAS";
+      case "program": return "PROGRAMMABLE";
+      case "financial": return "FINANCIAL CONSULTANT";
+      default: return "SCIENTIFIC CALCULATOR";
+    }
+  }
+
+  function seriesBadgeSvg(model) {
+    if (model.series === "ms") {
+      return '<svg viewBox="0 0 218 20" width="136" height="13" aria-label="S-V.P.A.M." role="img" fill="#32d1a3">'
+        + '<path d="M2 2h18v3.6H7.2c-1 0-1.5.4-1.5 1s.5 1 1.5 1h9c3.4 0 5.3 1.8 5.3 4.8S19.6 18 16.2 18H1.5v-3.6h14.2c1 0 1.6-.4 1.6-1.1s-.6-1.1-1.6-1.1h-9C3.3 12.2 1.5 10.5 1.5 7.2 1.5 4 3.4 2 2 2z"/>'
+        + '<rect x="26" y="8.8" width="9" height="3"/>'
+        + '<path d="M39 2h5.2l5.2 11.4L54.6 2h5.2l-8 16h-4.8L39 2z"/>'
+        + '<circle cx="62" cy="16" r="2.1"/>'
+        + '<path d="M68 2h13.5c3.8 0 6 2 6 5.4s-2.2 5.4-6 5.4H73V18h-5V2zm5 3.6v3.7h7.7c1.2 0 1.9-.7 1.9-1.8s-.7-1.9-1.9-1.9H73z"/>'
+        + '<circle cx="92" cy="16" r="2.1"/>'
+        + '<path d="M107.2 2h5.6l8 16h-5.3l-5.5-11.2L104.5 18h-5.3l8-16z"/>'
+        + '<circle cx="125" cy="16" r="2.1"/>'
+        + '<path d="M132 2h5.4l6.4 9.5L150.2 2h5.4v16h-4.6V8.5l-5.5 8h-3.4l-5.5-8V18H132V2z"/>'
+        + '<circle cx="162" cy="16" r="2.1"/>'
+        + '</svg>';
+    }
+    if (model.series === "esplus") {
+      return '<span class="fx-emblem-text fx-emblem-es">NATURAL-V.P.A.M.</span>';
+    }
+    if (model.series === "cw" || model.series === "ex" || model.series === "vnx") {
+      return '<span class="fx-emblem-text fx-emblem-cw">CLASSWIZ</span>';
+    }
+    if (model.series === "cg") {
+      return '<span class="fx-emblem-text fx-emblem-cg">PRIZM · COLOUR</span>';
+    }
+    if (model.series === "graphic") {
+      return '<span class="fx-emblem-text fx-emblem-cg">POWER GRAPHIC</span>';
+    }
+    if (model.series === "cp") {
+      return '<span class="fx-emblem-text fx-emblem-cg">ClassPad II</span>';
+    }
+    if (model.series === "program") {
+      return '<span class="fx-emblem-text fx-emblem-prog">SUPER-FX PLUS</span>';
+    }
+    if (model.series === "financial") {
+      return '<span class="fx-emblem-text fx-emblem-fin">FINANCIAL CONSULTANT</span>';
+    }
+    return '<span class="fx-emblem-text">S-V.P.A.M.</span>';
+  }
+
   function syncBody() {
     const model = currentModel();
     const profile = model.profile;
@@ -126,6 +194,8 @@
     body.dataset.profile = profile.family;
     body.dataset.series = model.series;
     body.dataset.category = model.category;
+    if (isExactFx100ms()) body.dataset.exact = "fx100ms";
+    else delete body.dataset.exact;
     const variables = {
       "--device": profile.theme.device, "--device-edge": profile.theme.deviceEdge,
       "--key-bg": profile.theme.key, "--key-text": profile.theme.keyText,
@@ -211,6 +281,10 @@
     state.justEvaluated = false;
     state.shift = false;
     state.alpha = false;
+    state.hyp = false;
+    state.sto = false;
+    state.sciFormat = false;
+    state.historyIndex = -1;
     state.displayOff = false;
     state.status = model.name + " profile loaded";
     state.memory = 0;
@@ -219,6 +293,7 @@
     state.activePanel = null;
     syncBody();
     syncHeader();
+    renderFx100ms();
     renderKeypad();
     renderToolTabs();
     renderToolPanel();
@@ -322,6 +397,18 @@
     return Core.format(value, precision);
   }
 
+  function formatFx100msParts(text) {
+    if (!text) return { mantissa: "", exp: "" };
+    const m = String(text).match(/^(-?\d+(?:\.\d+)?)e([+-]?\d+)$/i);
+    if (m) {
+      const expNum = Number(m[2]);
+      const sign = expNum < 0 ? "−" : "";
+      const absExp = String(Math.abs(expNum)).padStart(2, "0");
+      return { mantissa: m[1], exp: sign + absExp };
+    }
+    return { mantissa: String(text), exp: "" };
+  }
+
   function updateDisplay() {
     els.expr.textContent = state.displayOff ? "OFF" : (state.expr || "0");
     els.result.textContent = state.displayOff ? "" : state.result;
@@ -332,6 +419,518 @@
     els.displayAns.classList.toggle("active", state.ans !== null);
     els.displayMemory.textContent = state.memory !== 0 ? "M " + formatValue(state.memory) : "M";
     els.displayAns.textContent = state.ans !== null ? "Ans " + formatValue(state.ans) : "Ans";
+    updateFx100msDisplay();
+  }
+
+  function updateFx100msDisplay() {
+    const lcd = $("fxLcd");
+    if (!lcd) return;
+    lcd.classList.toggle("off", state.displayOff);
+
+    const exprEl = $("fxLcdExpr");
+    const resultEl = $("fxLcdResult");
+    const sciEl = $("fxLcdSci");
+    const expEl = $("fxLcdExp");
+    const statusEl = $("fxLcdStatus");
+
+    const rawExpr = state.expr || "";
+    const showMenu = state.modeMenu > 0 && !state.displayOff;
+    let parts = { mantissa: "", exp: "" };
+    lcd.classList.toggle("menu-mode", showMenu);
+    if (showMenu) {
+      const menus = {
+        1: ["COMP  SD   REG", " 1    2     3 "],
+        2: ["Deg   Rad  Gra", " 1    2     3 "],
+        3: ["Fix   Sci  Norm", " 1    2     3 "],
+        4: ["Mcl   Mode All", " 1    2     3 "],
+      };
+      const m = menus[state.modeMenu];
+      if (exprEl) exprEl.textContent = m[0];
+      if (resultEl) resultEl.textContent = m[1];
+      if (sciEl) sciEl.classList.remove("active");
+      if (statusEl) statusEl.textContent = "";
+    } else {
+      if (exprEl) exprEl.textContent = rawExpr;
+      const showVal = state.result !== "" ? state.result : (state.expr ? "" : "0");
+      parts = formatFx100msParts(showVal);
+      if (resultEl) resultEl.textContent = parts.mantissa;
+      if (sciEl) sciEl.classList.toggle("active", !!parts.exp);
+      if (expEl) expEl.textContent = parts.exp;
+      if (statusEl) statusEl.textContent = state.status || "";
+    }
+
+    const toggle = (id, on) => { const el = $(id); if (el) el.classList.toggle("on", !!on); };
+    toggle("fxIndS", state.shift);
+    toggle("fxIndA", state.alpha);
+    toggle("fxIndM", state.memory !== 0);
+    toggle("fxIndSto", state.sto);
+    toggle("fxIndD", state.angle === "deg");
+    toggle("fxIndR", state.angle === "rad");
+    toggle("fxIndG", state.angle === "grad");
+    toggle("fxIndSci", state.sciFormat || !!parts.exp);
+    toggle("fxIndHyp", state.hyp);
+    toggle("fxArrowUp", state.history.length > 0);
+    toggle("fxArrowDown", state.historyIndex > 0);
+
+    const shiftBtn = $("fxBtnShift");
+    const alphaBtn = $("fxBtnAlpha");
+    const hypBtn = $("fxBtnHyp");
+    if (shiftBtn) shiftBtn.classList.toggle("active", state.shift);
+    if (alphaBtn) alphaBtn.classList.toggle("active", state.alpha);
+    if (hypBtn) hypBtn.classList.toggle("active-mod", state.hyp);
+  }
+
+  function makeFxTop(items, center) {
+    const row = make("div", "fx-key-top" + (center ? " center" : ""));
+    items.forEach((item) => {
+      if (!item) return;
+      row.appendChild(make("span", "fx-lg-" + (item.c || "gold"), item.t));
+    });
+    return row;
+  }
+
+  function makeFxKey(spec, cls) {
+    const slot = make("div", "fx-key-slot");
+    slot.appendChild(makeFxTop(spec.top || [], spec.centerTop));
+    const btn = make("button", cls + (spec.extraCls ? " " + spec.extraCls : ""));
+    btn.type = "button";
+    if (spec.id) btn.id = spec.id;
+    btn.innerHTML = spec.html !== undefined ? spec.html : spec.label;
+    btn.title = spec.title || spec.label || "";
+    btn.addEventListener("click", () => handleFx100msKey(spec));
+    slot.appendChild(btn);
+    if (spec.bottom) {
+      const bot = make("div", "fx-key-bottom");
+      spec.bottom.forEach((item) => bot.appendChild(make("span", "fx-lg-" + (item.c || "gold"), item.t)));
+      slot.appendChild(bot);
+    }
+    return slot;
+  }
+
+  function renderFx100ms() {
+    const shell = els.fx100msShell;
+    if (!shell) return;
+    clear(shell);
+    if (!isExactFx100ms()) return;
+
+    const model = currentModel();
+    const modelName = model.name;
+    const bodyEl = make("div", "fx-body fx-series-" + model.series + (model.variant ? " fx-var-" + model.variant.toLowerCase() : "") + (model.generation === "2nd edition" ? " fx-gen-2" : ""));
+
+    /* --- Glossy black upper bezel --- */
+    const bezel = make("div", "fx-bezel");
+    const brandRow = make("div", "fx-brand-row");
+    const casioSvg = make("span", "fx-casio-logo");
+    /* Pure vector SVG paths so Realme/Android custom system fonts never distort CASIO */
+    casioSvg.innerHTML = '<svg viewBox="0 0 130 22" width="84" height="15" aria-label="CASIO" role="img" fill="#f5f6f8">'
+      + '<path d="M18 2h-9C4 2 1 5 1 11s3 9 8 9h9v-4.2H9.6c-2.6 0-3.8-1.4-3.8-4.8s1.2-4.8 3.8-4.8H18V2z"/>'
+      + '<path d="M35.5 2h-5.8L22 20h5.2l1.3-3.6h8.2L38 20h5.2L35.5 2zm-5.6 10.6l2.7-7.1 2.7 7.1h-5.4z"/>'
+      + '<path d="M62 2h-9.2c-4.4 0-6.8 2.1-6.8 5.4 0 3.2 2.3 4.6 6.2 5.2l3.8.6c2.1.3 2.9.8 2.9 1.7 0 1-.9 1.5-2.8 1.5H46.5V20h9.8c4.8 0 7.3-2.1 7.3-5.5 0-3.2-2.3-4.6-6.2-5.2l-3.8-.6c-2.1-.3-2.9-.8-2.9-1.6 0-1 .9-1.4 2.8-1.4H62V2z"/>'
+      + '<path d="M68 2h5.2v18H68V2z"/>'
+      + '<path d="M90 2c-6.2 0-10.2 3.5-10.2 9s4 9 10.2 9 10.2-3.5 10.2-9-4-9-10.2-9zm0 14c-3.3 0-5.1-1.9-5.1-5s1.8-5 5.1-5 5.1 1.9 5.1 5-1.8 5-5.1 5z"/>'
+      + '</svg>';
+    brandRow.appendChild(casioSvg);
+    const titleWrap = make("span", "fx-model-title");
+    titleWrap.appendChild(make("span", "fx-sci-label", seriesHeaderLabel(model)));
+    const modelBtn = make("button", "fx-model-name fx-model-trigger", modelName);
+    modelBtn.type = "button";
+    modelBtn.title = "Tap to change CASIO model";
+    modelBtn.setAttribute("aria-label", "Change CASIO model (" + modelName + ")");
+    modelBtn.addEventListener("click", () => {
+      if (!els.browserPanel) return;
+      els.browserPanel.hidden = !els.browserPanel.hidden;
+      if (els.browserToggle) els.browserToggle.setAttribute("aria-expanded", String(!els.browserPanel.hidden));
+      if (!els.browserPanel.hidden) renderBrowser();
+    });
+    titleWrap.appendChild(modelBtn);
+    brandRow.appendChild(titleWrap);
+    bezel.appendChild(brandRow);
+    const svpamRow = make("div", "fx-emblem-row");
+    const svpamEl = make("div", "fx-svpam");
+    svpamEl.innerHTML = seriesBadgeSvg(model);
+    svpamRow.appendChild(svpamEl);
+    if (hasSolarPanel(model)) {
+      const solar = make("div", "fx-solar", "");
+      solar.setAttribute("aria-label", "Solar panel");
+      svpamRow.appendChild(solar);
+    }
+    bezel.appendChild(svpamRow);
+
+    const lcdFrame = make("div", "fx-lcd-frame");
+    const lcd = make("div", "fx-lcd");
+    lcd.id = "fxLcd";
+
+    const indRow = make("div", "fx-lcd-indicators");
+    const indLeft = make("span", "fx-ind-left");
+    const mkInd = (id, text, cls) => {
+      const s = make("span", "fx-ind" + (cls ? " " + cls : ""), text);
+      s.id = id;
+      return s;
+    };
+    indLeft.appendChild(mkInd("fxIndS", "S", "boxed"));
+    indLeft.appendChild(mkInd("fxIndA", "A", "boxed"));
+    indLeft.appendChild(mkInd("fxIndM", "M"));
+    indLeft.appendChild(mkInd("fxIndSto", "STO"));
+    indLeft.appendChild(mkInd("fxIndHyp", "HYP"));
+    indRow.appendChild(indLeft);
+
+    const dInd = mkInd("fxIndD", "D", "boxed fx-ind-angle");
+    const rInd = mkInd("fxIndR", "R", "boxed fx-ind-angle");
+    const gInd = mkInd("fxIndG", "G", "boxed fx-ind-angle");
+    [dInd, rInd, gInd].forEach((n) => n.addEventListener("click", cycleAngle));
+    indRow.appendChild(dInd);
+    indRow.appendChild(rInd);
+    indRow.appendChild(gInd);
+    indRow.appendChild(mkInd("fxIndSci", "SCI"));
+    lcd.appendChild(indRow);
+
+    const statusEl = make("div", "fx-lcd-status", "");
+    statusEl.id = "fxLcdStatus";
+    lcd.appendChild(statusEl);
+
+    const exprWrap = make("div", "fx-lcd-expr-wrap");
+    const exprEl = make("div", "fx-lcd-expr", "");
+    exprEl.id = "fxLcdExpr";
+    exprWrap.appendChild(exprEl);
+    const arrows = make("div", "fx-lcd-arrows");
+    const up = make("span", "", "▲"); up.id = "fxArrowUp";
+    const down = make("span", "", "▼"); down.id = "fxArrowDown";
+    arrows.appendChild(up); arrows.appendChild(down);
+    exprWrap.appendChild(arrows);
+    lcd.appendChild(exprWrap);
+
+    const resRow = make("div", "fx-lcd-result-row");
+    const resEl = make("div", "fx-lcd-result", "0");
+    resEl.id = "fxLcdResult";
+    const sciEl = make("div", "fx-lcd-sci");
+    sciEl.id = "fxLcdSci";
+    sciEl.appendChild(make("span", "fx-lcd-x10", "×10"));
+    const expEl = make("span", "fx-lcd-exp", "");
+    expEl.id = "fxLcdExp";
+    sciEl.appendChild(expEl);
+    resRow.appendChild(resEl);
+    resRow.appendChild(sciEl);
+    lcd.appendChild(resRow);
+
+    lcdFrame.appendChild(lcd);
+    bezel.appendChild(lcdFrame);
+    bodyEl.appendChild(bezel);
+
+    /* --- Keypad surface --- */
+    const pad = make("div", "fx-pad");
+
+    /* Control row: SHIFT / ALPHA | REPLAY | MODE CLR / ON */
+    const ctrl = make("div", "fx-control-row");
+    const mkPill = (id, legendItems, fn, title) => {
+      const wrap = make("div", "fx-pill-wrap");
+      const leg = make("div", "fx-pill-legend");
+      legendItems.forEach((it) => leg.appendChild(make("span", "fx-lg-" + it.c, it.t)));
+      const btn = make("button", "fx-pill-btn");
+      btn.type = "button"; btn.id = id; btn.title = title;
+      btn.setAttribute("aria-label", title);
+      btn.addEventListener("click", fn);
+      wrap.appendChild(leg);
+      wrap.appendChild(btn);
+      return wrap;
+    };
+
+    const leftPills = make("div", "fx-pill-pair");
+    leftPills.appendChild(mkPill("fxBtnShift", [{ c: "gold", t: "SHIFT" }], () => {
+      state.shift = !state.shift; state.alpha = false; state.sto = false; updateFx100msDisplay();
+    }, "SHIFT"));
+    leftPills.appendChild(mkPill("fxBtnAlpha", [{ c: "red", t: "ALPHA" }], () => {
+      state.alpha = !state.alpha; state.shift = false; state.sto = false; updateFx100msDisplay();
+    }, "ALPHA"));
+
+    const replayWrap = make("div", "fx-replay-wrap");
+    const cradle = make("div", "fx-replay-cradle");
+    const ring = make("div", "fx-replay-ring");
+    ring.appendChild(make("span", "fx-replay-copy", "COPY"));
+    ring.appendChild(make("span", "fx-replay-text", "REPLAY"));
+    const mkArrow = (cls, sym, dir) => {
+      const b = make("button", "fx-replay-btn " + cls, sym);
+      b.type = "button"; b.setAttribute("aria-label", "Replay " + dir);
+      b.addEventListener("click", () => handleFxReplay(dir));
+      return b;
+    };
+    ring.appendChild(mkArrow("fx-replay-up", "▲", "up"));
+    ring.appendChild(mkArrow("fx-replay-down", "▼", "down"));
+    ring.appendChild(mkArrow("fx-replay-left", "◄", "left"));
+    ring.appendChild(mkArrow("fx-replay-right", "►", "right"));
+    cradle.appendChild(ring);
+    replayWrap.appendChild(cradle);
+
+    const rightPills = make("div", "fx-pill-pair");
+    rightPills.appendChild(mkPill("fxBtnMode", [{ c: "white", t: "MODE" }, { c: "gold", t: "CLR" }], () => {
+      state.activePanel = null;
+      if (state.shift) {
+        state.shift = false;
+        state.modeMenu = state.modeMenu === 4 ? 0 : 4;
+      } else if (state.modeMenu >= 1 && state.modeMenu < 3) {
+        state.modeMenu += 1;
+      } else if (state.modeMenu === 3) {
+        state.modeMenu = 0;
+      } else {
+        state.modeMenu = 1;
+      }
+      state.status = "";
+      renderToolPanel();
+      updateDisplay();
+    }, "MODE / CLR"));
+    rightPills.appendChild(mkPill("fxBtnOn", [{ c: "white", t: "ON" }], () => {
+      state.displayOff = false; state.shift = false; state.alpha = false; state.hyp = false; state.sto = false;
+      state.modeMenu = 0; state.activePanel = null;
+      state.status = "";
+      renderToolPanel();
+      updateDisplay();
+    }, "ON"));
+
+    ctrl.appendChild(leftPills);
+    ctrl.appendChild(replayWrap);
+    ctrl.appendChild(rightPills);
+    pad.appendChild(ctrl);
+
+    /* Scientific grid (6 columns, Row 1 leaves cols 3-4 for REPLAY pad) */
+    const sciGrid = make("div", "fx-sci-grid");
+    const sciRow1Left = [
+      { label: "CALC", extraCls: "sm", top: [{ c: "gold", t: "SOLVE" }, { c: "red", t: "=" }], fx: "calc" },
+      { html: "∫<i>dx</i>", extraCls: "italic", top: [{ c: "gold", t: "d/dx" }, { c: "red", t: ":" }], fx: "integral" },
+    ];
+    sciRow1Left.forEach((s) => sciGrid.appendChild(makeFxKey(s, "fx-btn-sci")));
+    sciGrid.appendChild(make("div", "fx-sci-spacer"));
+    const sciRow1Right = [
+      { html: "<i>x</i><sup>−1</sup>", extraCls: "italic", top: [{ c: "gold", t: "x!" }, { c: "cyan", t: "LOGIC" }], fx: "inv" },
+      { html: "<i>x</i><sup>3</sup>", extraCls: "italic", top: [{ c: "gold", t: "³√" }], fx: "cube" },
+    ];
+    sciRow1Right.forEach((s) => sciGrid.appendChild(makeFxKey(s, "fx-btn-sci")));
+
+    const sciRows = [
+      // Row 2
+      { html: "<i>a</i><sup>b</sup>/<sub>c</sub>", extraCls: "sm", top: [{ c: "gold", t: "d/c" }], fx: "frac" },
+      { html: "√", top: [], fx: "sqrt" },
+      { html: "<i>x</i><sup>2</sup>", extraCls: "italic", top: [{ c: "cyan", t: "DEC" }], centerTop: true, fx: "sq" },
+      { html: "∧", top: [{ c: "gold", t: "ˣ√" }, { c: "cyan", t: "HEX" }], fx: "pow" },
+      { label: "log", top: [{ c: "gold", t: "10ˣ" }, { c: "cyan", t: "BIN" }], fx: "log" },
+      { label: "ln", top: [{ c: "gold", t: "eˣ" }, { c: "cyan", t: "OCT" }, { c: "red", t: "e" }], fx: "ln" },
+      // Row 3
+      { label: "(−)", extraCls: "sm", top: [{ c: "gold", t: "∠" }, { c: "red", t: "A" }], fx: "neg", alpha: "a" },
+      { label: "°′″", extraCls: "sm", top: [{ c: "gold", t: "←" }, { c: "red", t: "B" }], fx: "dms", alpha: "b" },
+      { id: "fxBtnHyp", label: "hyp", top: [{ c: "red", t: "C" }], fx: "hyp", alpha: "c" },
+      { label: "sin", top: [{ c: "gold", t: "sin⁻¹" }, { c: "red", t: "D" }], fx: "sin", alpha: "d" },
+      { label: "cos", top: [{ c: "gold", t: "cos⁻¹" }, { c: "red", t: "E" }], fx: "cos", alpha: "e" },
+      { label: "tan", top: [{ c: "gold", t: "tan⁻¹" }, { c: "red", t: "F" }], fx: "tan", alpha: "f" },
+      // Row 4
+      { label: "RCL", extraCls: "sm", top: [{ c: "gold", t: "STO" }], centerTop: true, fx: "rcl" },
+      { label: "ENG", extraCls: "sm", top: [{ c: "gold", t: "←" }, { c: "red", t: "i" }], fx: "eng" },
+      { label: "(", top: [], bottom: [{ c: "gold", t: "arg" }], fx: "lparen" },
+      { label: ")", top: [{ c: "red", t: "X" }], bottom: [{ c: "gold", t: "Abs" }], fx: "rparen", alpha: "x" },
+      { label: ",", top: [{ c: "gold", t: ";" }, { c: "red", t: "Y" }], bottom: [{ c: "gold", t: "Conjg" }], fx: "comma", alpha: "y" },
+      { label: "M+", extraCls: "sm", top: [{ c: "gold", t: "M−" }, { c: "red", t: "M" }], bottom: [{ c: "cyan", t: "DT" }, { c: "gold", t: "CL" }], fx: "mplus" },
+    ];
+    sciRows.forEach((s) => sciGrid.appendChild(makeFxKey(s, "fx-btn-sci")));
+    pad.appendChild(sciGrid);
+
+    /* Numeric grid (5 columns, silver-grey + dusty coral-pink DEL / AC) */
+    const numGrid = make("div", "fx-num-grid");
+    const numKeys = [
+      // Row 1
+      { label: "7", top: [{ c: "gold", t: "M" }], centerTop: true, insert: "7", type: "number" },
+      { label: "8", top: [{ c: "gold", t: "G" }], centerTop: true, insert: "8", type: "number" },
+      { label: "9", top: [{ c: "gold", t: "T" }], centerTop: true, insert: "9", type: "number" },
+      { label: "DEL", extraCls: "pink", top: [{ c: "gold", t: "INS" }], centerTop: true, fx: "del" },
+      { label: "AC", extraCls: "pink", top: [{ c: "gold", t: "OFF" }], centerTop: true, fx: "ac" },
+      // Row 2
+      { label: "4", top: [{ c: "gold", t: "μ" }], centerTop: true, insert: "4", type: "number" },
+      { label: "5", top: [{ c: "gold", t: "m" }], centerTop: true, insert: "5", type: "number" },
+      { label: "6", top: [{ c: "gold", t: "k" }], centerTop: true, insert: "6", type: "number" },
+      { html: '<svg viewBox="0 0 20 20" width="16" height="16" fill="#fff"><path d="M4.2 2.4L10 8.2l5.8-5.8 1.8 1.8L11.8 10l5.8 5.8-1.8 1.8L10 11.8l-5.8 5.8-1.8-1.8L8.2 10 2.4 4.2z"/></svg>', extraCls: "op", top: [{ c: "gold", t: "nPr" }], centerTop: true, fx: "mul" },
+      { html: '<svg viewBox="0 0 20 20" width="18" height="18" fill="#fff"><circle cx="10" cy="4.2" r="2.1"/><rect x="2" y="8.4" width="16" height="3.2" rx="1"/><circle cx="10" cy="15.8" r="2.1"/></svg>', extraCls: "op", top: [{ c: "gold", t: "nCr" }], centerTop: true, fx: "div" },
+      // Row 3
+      { label: "1", top: [{ c: "gold", t: "S-SUM" }, { c: "cyan", t: "f" }], fx: "num1" },
+      { label: "2", top: [{ c: "gold", t: "S-VAR" }, { c: "cyan", t: "p" }], fx: "num2" },
+      { label: "3", top: [{ c: "gold", t: "DISTR" }, { c: "cyan", t: "n" }], insert: "3", type: "number" },
+      { html: '<svg viewBox="0 0 20 20" width="18" height="18" fill="#fff"><rect x="8.3" y="2" width="3.4" height="16" rx="1"/><rect x="2" y="8.3" width="16" height="3.4" rx="1"/></svg>', extraCls: "op", top: [{ c: "red", t: "▶r∠θ" }, { c: "gold", t: "Pol(" }], fx: "add" },
+      { html: '<svg viewBox="0 0 20 20" width="18" height="18" fill="#fff"><rect x="2" y="8.3" width="16" height="3.4" rx="1"/></svg>', extraCls: "op", top: [{ c: "red", t: "▶a+bi" }, { c: "gold", t: "Rec(" }], fx: "sub" },
+      // Row 4
+      { label: "0", top: [{ c: "gold", t: "Rnd" }], centerTop: true, fx: "num0" },
+      { html: '<svg viewBox="0 0 12 12" width="7" height="7" fill="#fff"><circle cx="6" cy="6" r="4.5"/></svg>', extraCls: "op", top: [{ c: "gold", t: "Ran#" }], centerTop: true, fx: "dot" },
+      { label: "EXP", extraCls: "word", top: [{ c: "gold", t: "π" }], centerTop: true, fx: "exp" },
+      { label: "Ans", extraCls: "word", top: [{ c: "gold", t: "DRG▶" }], centerTop: true, fx: "ans" },
+      { html: '<svg viewBox="0 0 20 20" width="18" height="18" fill="#fff"><rect x="2" y="5.5" width="16" height="3.2" rx="1"/><rect x="2" y="11.3" width="16" height="3.2" rx="1"/></svg>', extraCls: "op", top: [{ c: "red", t: "Re⇔Im" }, { c: "gold", t: "%" }], fx: "eq" },
+    ];
+    numKeys.forEach((s) => numGrid.appendChild(makeFxKey(s, "fx-btn-num")));
+    pad.appendChild(numGrid);
+
+    bodyEl.appendChild(pad);
+    shell.appendChild(bodyEl);
+    updateFx100msDisplay();
+  }
+
+  function handleFxReplay(dir) {
+    if (state.displayOff) return;
+    if (dir === "up" && state.history.length) {
+      state.historyIndex = Math.min(state.historyIndex + 1, state.history.length - 1);
+      const entry = state.history[state.historyIndex];
+      if (entry) { state.expr = entry.expression; state.result = entry.result; state.justEvaluated = true; }
+    } else if (dir === "down" && state.history.length) {
+      if (state.historyIndex > 0) {
+        state.historyIndex -= 1;
+        const entry = state.history[state.historyIndex];
+        if (entry) { state.expr = entry.expression; state.result = entry.result; state.justEvaluated = true; }
+      } else {
+        state.historyIndex = -1;
+        state.expr = ""; state.result = ""; state.justEvaluated = false;
+      }
+    } else if (dir === "left") {
+      state.justEvaluated = false;
+      state.status = "Edit mode";
+    } else if (dir === "right") {
+      state.justEvaluated = false;
+      state.status = "";
+    }
+    updateDisplay();
+  }
+
+  function handleFx100msKey(spec) {
+    const sh = state.shift;
+    const al = state.alpha;
+    const hy = state.hyp;
+    state.status = "";
+
+    /* Real CASIO in-LCD MODE / CLR menu handling — zero web popups! */
+    if (state.modeMenu > 0) {
+      const choice = spec.fx === "num1" ? "1" : spec.fx === "num2" ? "2" : spec.insert === "3" ? "3" : null;
+      if (spec.fx === "ac" && !sh) {
+        state.modeMenu = 0;
+        updateDisplay();
+        return;
+      }
+      if (choice) {
+        const m = state.modeMenu;
+        state.modeMenu = 0;
+        if (m === 1) {
+          if (choice === "1") { state.status = "COMP"; }
+          else if (choice === "2") { state.status = "SD"; }
+          else if (choice === "3") { state.status = "REG"; }
+        } else if (m === 2) {
+          state.angle = choice === "1" ? "deg" : choice === "2" ? "rad" : "grad";
+          syncBody();
+          persist();
+        } else if (m === 3) {
+          state.sciFormat = choice === "2";
+          if (state.lastValue !== null) {
+            state.result = state.sciFormat ? Number(state.lastValue).toExponential(9).replace(/\.?0+e/, "e") : formatValue(state.lastValue);
+          }
+          state.status = choice === "1" ? "FIX" : choice === "2" ? "SCI" : "NORM";
+        } else if (m === 4) {
+          if (choice === "1") { state.memory = 0; state.status = "Mem clear"; persist(); }
+          else if (choice === "2") { state.angle = "deg"; state.sciFormat = false; syncBody(); persist(); state.status = "Mode Reset"; }
+          else if (choice === "3") { resetAll(); state.status = "Reset All"; return; }
+        }
+        updateDisplay();
+        return;
+      }
+    }
+
+    if (spec.fx === "hyp") {
+      if (al && spec.alpha) { state.alpha = false; insertValue(spec.alpha, "constant"); return; }
+      state.hyp = !state.hyp; state.shift = false; state.alpha = false;
+      updateFx100msDisplay();
+      return;
+    }
+
+    if (al && spec.alpha) {
+      state.alpha = false; state.shift = false;
+      insertValue(spec.alpha, "constant");
+      return;
+    }
+
+    if (state.sto && spec.alpha) {
+      try {
+        const val = state.lastValue !== null ? state.lastValue : Core.compute(state.expr, state.angle, computationOptions());
+        state.variables[spec.alpha] = val || 0;
+        state.status = "→ " + spec.alpha.toUpperCase();
+        persist();
+      } catch (err) { state.status = err.message || "Math error"; }
+      state.sto = false;
+      updateDisplay();
+      return;
+    }
+
+    if (spec.insert !== undefined && !sh && !al) {
+      insertValue(spec.insert, spec.type || "number");
+      return;
+    }
+
+    state.shift = false; state.alpha = false; state.hyp = false;
+
+    switch (spec.fx) {
+      case "calc": openPanel("solve"); break;
+      case "integral": openPanel("solve"); break;
+      case "inv": insertValue(sh ? "!" : "reciprocal(", sh ? "operator" : "function"); break;
+      case "cube": insertValue(sh ? "cbrt(" : "^(3)", sh ? "function" : "operator"); break;
+      case "frac": insertValue("/", "operator"); break;
+      case "sqrt": insertValue("sqrt(", "function"); break;
+      case "sq": insertValue("^(2)", "operator"); break;
+      case "pow": insertValue(sh ? "root(" : "^", sh ? "function" : "operator"); break;
+      case "log": insertValue(sh ? "pow(10," : "log(", "function"); break;
+      case "ln":
+        if (al) insertValue("e", "constant");
+        else insertValue(sh ? "exp(" : "ln(", "function");
+        break;
+      case "neg": handleKey({ action: "neg" }); break;
+      case "dms": state.status = "Angle: " + state.angle.toUpperCase(); break;
+      case "sin": insertValue(sh ? (hy ? "asinh(" : "asin(") : (hy ? "sinh(" : "sin("), "function"); break;
+      case "cos": insertValue(sh ? (hy ? "acosh(" : "acos(") : (hy ? "cosh(" : "cos("), "function"); break;
+      case "tan": insertValue(sh ? (hy ? "atanh(" : "atan(") : (hy ? "tanh(" : "tan("), "function"); break;
+      case "rcl":
+        if (sh) { state.sto = true; state.status = "STO: press A–F, X, Y"; }
+        else memoryAction("memoryRecall");
+        break;
+      case "eng":
+        state.sciFormat = !state.sciFormat;
+        if (state.lastValue !== null) {
+          state.result = state.sciFormat ? Number(state.lastValue).toExponential(9).replace(/\.?0+e/, "e") : formatValue(state.lastValue);
+        }
+        break;
+      case "lparen": insertValue("(", "paren"); break;
+      case "rparen": insertValue(sh ? "abs(" : ")", sh ? "function" : "paren"); break;
+      case "comma": insertValue(",", "paren"); break;
+      case "mplus":
+        if (al) insertValue(formatValue(state.memory), "number");
+        else memoryAction(sh ? "memorySubtract" : "memoryAdd");
+        break;
+      case "del": handleKey({ action: "back" }); break;
+      case "ac":
+        if (sh) {
+          state.displayOff = true; state.expr = ""; state.result = ""; state.status = "";
+          if (window.AndroidApp && typeof window.AndroidApp.exitApp === "function") {
+            window.AndroidApp.exitApp();
+          }
+        } else {
+          state.historyIndex = -1; handleKey({ action: "clear" });
+        }
+        break;
+      case "mul": insertValue(sh ? "nPr(" : "*", sh ? "function" : "operator"); break;
+      case "div": insertValue(sh ? "nCr(" : "/", sh ? "function" : "operator"); break;
+      case "add": insertValue(sh ? "pol(" : "+", sh ? "function" : "operator"); break;
+      case "sub": insertValue(sh ? "rec(" : "-", sh ? "function" : "operator"); break;
+      case "num1": if (sh) openPanel("stats"); else insertValue("1", "number"); break;
+      case "num2": if (sh) openPanel("stats"); else insertValue("2", "number"); break;
+      case "num0": if (sh) insertValue("round(", "function"); else insertValue("0", "number"); break;
+      case "dot": if (sh) insertValue("rand()", "function"); else insertValue(".", "number"); break;
+      case "exp": insertValue(sh ? "π" : "E", sh ? "constant" : "number"); break;
+      case "ans":
+        if (sh) cycleAngle();
+        else if (state.ans === null) state.status = "Ans is empty";
+        else insertValue(formatValue(state.ans), "number");
+        break;
+      case "eq":
+        if (sh) insertValue("percent(", "function");
+        else { state.historyIndex = -1; evaluateNow(); }
+        break;
+    }
+    updateDisplay();
   }
 
   function liveResult() {
@@ -477,7 +1076,13 @@
       case "shift": state.shift = !state.shift; state.alpha = false; renderKeypad(); break;
       case "alpha": state.alpha = !state.alpha; state.shift = false; renderKeypad(); break;
       case "on": state.displayOff = false; state.status = ""; updateDisplay(); break;
-      case "off": state.displayOff = true; updateDisplay(); break;
+      case "off":
+        state.displayOff = true;
+        if (window.AndroidApp && typeof window.AndroidApp.exitApp === "function") {
+          window.AndroidApp.exitApp();
+        }
+        updateDisplay();
+        break;
       case "ans":
         if (state.ans === null) state.status = "Ans is empty";
         else insertValue(formatValue(state.ans), "number");
@@ -1046,9 +1651,11 @@
 
   function resetAll() {
     state.expr = ""; state.result = ""; state.lastValue = null; state.ans = null;
-    state.justEvaluated = false; state.shift = false; state.alpha = false; state.displayOff = false;
+    state.justEvaluated = false; state.shift = false; state.alpha = false;
+    state.hyp = false; state.sto = false; state.sciFormat = false; state.historyIndex = -1;
+    state.displayOff = false;
     state.status = ""; state.memory = 0; state.grandTotal = 0; state.variables = {}; state.activePanel = null;
-    syncBody(); renderKeypad(); renderToolTabs(); renderToolPanel(); updateDisplay(); persist();
+    syncBody(); renderFx100ms(); renderKeypad(); renderToolTabs(); renderToolPanel(); updateDisplay(); persist();
   }
 
   /* ---------- Events and boot ---------- */
@@ -1061,6 +1668,14 @@
   els.angleToggle.addEventListener("click", cycleAngle);
   els.resetButton.addEventListener("click", resetAll);
   els.modelSelect.addEventListener("change", (event) => selectModel(event.target.value));
+  els.modelName.style.cursor = "pointer";
+  els.modelName.title = "Tap to change CASIO model";
+  els.modelName.addEventListener("click", () => {
+    if (!els.browserPanel) return;
+    els.browserPanel.hidden = !els.browserPanel.hidden;
+    if (els.browserToggle) els.browserToggle.setAttribute("aria-expanded", String(!els.browserPanel.hidden));
+    if (!els.browserPanel.hidden) renderBrowser();
+  });
   els.browserToggle.addEventListener("click", () => {
     els.browserPanel.hidden = !els.browserPanel.hidden;
     els.browserToggle.setAttribute("aria-expanded", String(!els.browserPanel.hidden));
@@ -1091,6 +1706,7 @@
   syncBody();
   syncHeader();
   renderBrowser();
+  renderFx100ms();
   renderKeypad();
   renderToolTabs();
   renderToolPanel();
